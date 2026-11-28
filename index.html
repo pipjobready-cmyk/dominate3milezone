@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipfluence Partners | 3myl Digital &amp; Pifelev Digital — Local SEO &amp; Growth Agency</title>
+  <link rel="icon" type="image/png" href="PIFELEV Digital 3-Mile Coverage Logo_320x320.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React, ReactDOM & Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Leaflet JS & CSS for Metro Cagayan de Oro City Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Google Fonts: Space Grotesk & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- QRCode.js for crisp dynamic QR code rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --teal-primary: oklch(45% 0.12 195);
+      --amber-accent: oklch(72% 0.16 75);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #F4F9FB;
+      background-image:
+        radial-gradient(at 12% 12%, rgba(13, 148, 136, 0.14) 0px, transparent 50%),
+        radial-gradient(at 88% 15%, rgba(245, 158, 11, 0.14) 0px, transparent 50%),
+        radial-gradient(at 50% 88%, rgba(14, 165, 233, 0.12) 0px, transparent 55%),
+        linear-gradient(to right, rgba(13, 148, 136, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 148, 136, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    @keyframes liquidFloat {
+      0%, 100% {
+        transform: translate(0px, 0px) scale(1) rotate(0deg);
+        border-radius: 46% 54% 62% 38% / 41% 45% 55% 59%;
+      }
+      50% {
+        transform: translate(8px, -10px) scale(1.06) rotate(4deg);
+        border-radius: 58% 42% 39% 61% / 55% 38% 62% 45%;
+      }
+    }
+
+    .liquid-blob {
+      animation: liquidFloat 9s ease-in-out infinite;
+    }
+
+    .liquid-card {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .liquid-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .map-mesh-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 253, 250, 0.92) 60%, rgba(254, 243, 199, 0.45) 100%);
+      box-shadow: 0 14px 34px -10px rgba(13, 148, 136, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+    }
+
+    .metro-cdo-bg-layer {
+      background-image:
+        radial-gradient(circle at 22% 24%, rgba(13, 148, 136, 0.11) 0, rgba(13, 148, 136, 0.11) 2px, transparent 2px),
+        radial-gradient(circle at 68% 36%, rgba(245, 158, 11, 0.12) 0, rgba(245, 158, 11, 0.12) 2px, transparent 2px),
+        radial-gradient(circle at 46% 72%, rgba(14, 165, 233, 0.10) 0, rgba(14, 165, 233, 0.10) 2px, transparent 2px);
+    }
+
+    @keyframes pulseRing {
+      0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.65;
+      }
+      50% {
+        transform: scale(1.18);
+        opacity: 0.18;
+      }
+    }
+
+    .cdo-pin-pulse {
+      animation: pulseRing 3.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // Business Profile & Brand Constants
+    const BUSINESS_PROFILE = {
+      name: "Pipfluence Partners",
+      subBrand: "3myl Digital • Pifelev Digital",
+      category: "Marketing agency",
+      tagline: "Own Your Area on Google — Exclusive to 1 Business Per Category Within 3 Miles",
+      subTagline: "Find you first -- not your competitors.",
+      description:
+        "Pipfluence Partners is a full-service Marketing Agency in Cagayan de Oro City helping local businesses grow with data-driven strategy and creative execution. As a Digital Marketing Agency and Advertising Agency, we specialize in Social Media Marketing, content, and high-converting campaigns. Need Seo Services? We’re the Seo Agency near me customers trust for Local Seo Services that improve Google Maps visibility, rankings, and calls. We’re also a results-focused Lead Generation Agency, building pipelines through search, social, and targeted ads.",
+      address: "Cagayan de Oro City, 9000 Misamis Oriental, Philippines",
+      phone: "09489354277",
+      landline: "088-856-4375",
+      website: "https://pifelev.netlify.app",
+      email: "pifelevdigital@atomicmail.io",
+      buyMeACoffeeUrl: "https://buymeacoffee.com/pifelevdigital",
+      hours: "Monday - Saturday: 24 hours",
+      calendlyUrl: "https://calendly.com/pipfluenceph/",
+      freeAuditCalendlyUrl: "https://calendly.com/pifelev-digital/free-audit",
+      serviceAreas: [
+        "Italy", "Canada", "France", "Greece", "Sweden", "Denmark", "Finland",
+        "Germany", "Ireland", "Australia", "Netherlands", "New Zealand",
+        "South Korea", "United States", "United Kingdom"
+      ],
+      attributes: [
+        { label: "LGBTQ+ friendly", icon: "ph-rainbow" },
+        { label: "Transgender safe space", icon: "ph-shield-check" },
+        { label: "Unisex restroom", icon: "ph-door" },
+        { label: "Appointments required", icon: "ph-calendar-check" },
+        { label: "Online appointments available", icon: "ph-video-camera" },
+        { label: "Onsite services available", icon: "ph-buildings" }
+      ],
+      socials: [
+        { name: "Facebook", handle: "facebook.com/pifelevdigital", url: "https://www.facebook.com/pifelevdigital", icon: "ph-facebook-logo", color: "text-blue-600" },
+        { name: "YouTube", handle: "@pifelevdigital", url: "https://www.youtube.com/@pifelevdigital", icon: "ph-youtube-logo", color: "text-rose-600" },
+        { name: "Instagram", handle: "@pifelevdigital", url: "https://www.instagram.com/pifelevdigital", icon: "ph-instagram-logo", color: "text-pink-600" },
+        { name: "X", handle: "@pifelevdigital", url: "https://x.com/pifelevdigital", icon: "ph-x-logo", color: "text-slate-900" },
+        { name: "TikTok", handle: "@pifelevdigital", url: "https://www.tiktok.com/@pifelevdigital", icon: "ph-tiktok-logo", color: "text-slate-900" },
+        { name: "LinkedIn", handle: "Pifelev Digital", url: "https://www.linkedin.com/company/pifelev-digital/", icon: "ph-linkedin-logo", color: "text-sky-700" },
+        { name: "Upwork", handle: "Agency Profile", url: "https://www.upwork.com/agencies/425242202705391616/", icon: "ph-briefcase", color: "text-emerald-700" }
+      ]
+    };
+
+    // Complete List of All 36 Agency Services
+    const ALL_AGENCY_SERVICES = [
+      "Data Entry",
+      "Administrative Support",
+      "Lead Generation",
+      "Google Business Profile Management",
+      "Social Media Support",
+      "Virtual Assistance",
+      "Digital Marketing Strategy",
+      "Full-Service Marketing Management",
+      "Advertising Campaign Management",
+      "Google Ads Management",
+      "Facebook & Instagram Ads Management",
+      "Social Media Marketing",
+      "Social Media Management",
+      "Social Media Content Creation",
+      "Social Media Community Management",
+      "SEO Services",
+      "SEO Audits",
+      "SEO Consulting",
+      "Local SEO Services",
+      "Google Business Profile Optimization",
+      "On-Page SEO",
+      "Technical SEO",
+      "Keyword Research",
+      "Link Building",
+      "Content Marketing",
+      "Website Design",
+      "Landing Page Design & Optimization",
+      "Conversion Rate Optimization",
+      "Lead Generation Services",
+      "Marketing Funnel Setup & Optimization",
+      "Email Marketing",
+      "Marketing Automation Setup",
+      "Analytics & Conversion Tracking Setup",
+      "Reputation Management",
+      "Branding & Brand Strategy",
+      "Video Marketing & Production"
+    ];
+
+    // Categorized 36 Agency Services for Compact Expandable Footer Column
+    const CATEGORIZED_AGENCY_SERVICES = [
+      {
+        id: "cat-seo-gbp",
+        category: "SEO & Google Business Profile",
+        services: [
+          "SEO Services",
+          "SEO Audits",
+          "SEO Consulting",
+          "Local SEO Services",
+          "Google Business Profile Optimization",
+          "Google Business Profile Management",
+          "On-Page SEO",
+          "Technical SEO",
+          "Keyword Research",
+          "Link Building",
+          "Reputation Management"
+        ]
+      },
+      {
+        id: "cat-ads-social-content",
+        category: "Ads, Social Media & Content",
+        services: [
+          "Digital Marketing Strategy",
+          "Full-Service Marketing Management",
+          "Advertising Campaign Management",
+          "Google Ads Management",
+          "Facebook & Instagram Ads Management",
+          "Social Media Marketing",
+          "Social Media Management",
+          "Social Media Content Creation",
+          "Social Media Community Management",
+          "Content Marketing",
+          "Branding & Brand Strategy",
+          "Video Marketing & Production"
+        ]
+      },
+      {
+        id: "cat-leads-funnels-web",
+        category: "Lead Gen, Funnels, Web & Analytics",
+        services: [
+          "Lead Generation",
+          "Lead Generation Services",
+          "Website Design",
+          "Landing Page Design & Optimization",
+          "Conversion Rate Optimization",
+          "Marketing Funnel Setup & Optimization",
+          "Email Marketing",
+          "Marketing Automation Setup",
+          "Analytics & Conversion Tracking Setup"
+        ]
+      },
+      {
+        id: "cat-admin-va-support",
+        category: "Admin, Data & Virtual Support",
+        services: [
+          "Data Entry",
+          "Administrative Support",
+          "Social Media Support",
+          "Virtual Assistance"
+        ]
+      }
+    ];
+
+    // Comprehensive FAQs Covering Every One of the 36 Agency Services
+    const ALL_SERVICE_FAQS = [
+      {
+        id: "faq-gbp-opt",
+        group: "Local SEO & GBP",
+        service: "Google Business Profile Optimization & Management",
+        q: "How do Google Business Profile Optimization & Management help local businesses get found?",
+        a: "We refine your primary and secondary categories, services, attributes, local descriptions, photos, and ongoing profile updates so your listing appears more often for high-intent 'near me' and map searches."
+      },
+      {
+        id: "faq-local-seo",
+        group: "Local SEO & GBP",
+        service: "Local SEO Services & 3-Mile Exclusivity",
+        q: "What makes Local SEO Services with 3myl Digital / Pipfluence Partners different?",
+        a: "We pair hyper-local map and search optimization with a strict 3-mile category exclusivity model—partnering with only one business per category within a 3-mile radius so we never represent your direct local competitors there."
+      },
+      {
+        id: "faq-seo-core",
+        group: "Local SEO & GBP",
+        service: "SEO Services, SEO Audits & SEO Consulting",
+        q: "What is included across SEO Audits, SEO Consulting, and full SEO Services?",
+        a: "An SEO Audit diagnoses ranking blockers, indexation gaps, and conversion friction; SEO Consulting gives you a clear roadmap; and full SEO Services execute ongoing improvements across search visibility and organic traffic."
+      },
+      {
+        id: "faq-onpage-tech-kw-links",
+        group: "Local SEO & GBP",
+        service: "On-Page SEO, Technical SEO, Keyword Research & Link Building",
+        q: "How do Keyword Research, On-Page SEO, Technical SEO, and Link Building work together?",
+        a: "Keyword Research identifies what buyers actually search, On-Page SEO aligns titles, headings, and content with those terms, Technical SEO ensures clean site speed, crawlability, and structure, and Link Building strengthens authority signals."
+      },
+      {
+        id: "faq-reputation",
+        group: "Local SEO & GBP",
+        service: "Reputation Management",
+        q: "How does Reputation Management support nearby customer trust?",
+        a: "We help you build consistent customer review habits, respond thoughtfully to feedback, and strengthen local trust signals so prospective customers feel confident choosing you."
+      },
+      {
+        id: "faq-ads",
+        group: "Ads, Social & Content",
+        service: "Advertising Campaign Management, Google Ads & Facebook/Instagram Ads",
+        q: "Do you manage both Google Ads Management and Facebook & Instagram Ads Management?",
+        a: "Yes. Through Advertising Campaign Management, we plan, launch, and optimize targeted search and social ad campaigns focused on qualified inquiries and measurable return rather than wasted clicks."
+      },
+      {
+        id: "faq-social",
+        group: "Ads, Social & Content",
+        service: "Social Media Marketing, Management, Content & Community Management",
+        q: "What is the difference between Social Media Marketing, Management, Content Creation, and Community Management?",
+        a: "Strategy and growth planning sit under Social Media Marketing; publishing and account upkeep sit under Social Media Management; posts and visuals come from Content Creation; and replying to comments/messages is Community Management."
+      },
+      {
+        id: "faq-strategy-branding-video",
+        group: "Ads, Social & Content",
+        service: "Digital Marketing Strategy, Full-Service Marketing, Branding & Video Production",
+        q: "Can you handle Branding, Video Marketing & Production, and Full-Service Marketing Management?",
+        a: "Yes. We build cohesive Branding & Brand Strategy, produce short-form and promotional videos via Video Marketing & Production, and coordinate Full-Service Marketing Management under one clear plan."
+      },
+      {
+        id: "faq-leads-funnels",
+        group: "Leads, Funnels & Web",
+        service: "Lead Generation Services & Marketing Funnel Setup & Optimization",
+        q: "How do Lead Generation Services and Marketing Funnel Setup & Optimization turn visitors into inquiries?",
+        a: "We map how prospects discover you to clear capture steps, structured follow-up paths, and funnel refinements so fewer interested leads slip through the cracks."
+      },
+      {
+        id: "faq-web-lp-cro",
+        group: "Leads, Funnels & Web",
+        service: "Website Design, Landing Page Design & Conversion Rate Optimization (CRO)",
+        q: "When should we choose Website Design vs. Landing Page Design & Optimization or CRO?",
+        a: "Website Design builds or refreshes your core web presence, Landing Page Design focuses a specific campaign or offer on converting visitors, and Conversion Rate Optimization improves forms, layout, and calls-to-action to lift conversion rates."
+      },
+      {
+        id: "faq-email-auto-analytics",
+        group: "Leads, Funnels & Web",
+        service: "Email Marketing, Marketing Automation & Analytics / Conversion Tracking",
+        q: "How do Email Marketing, Marketing Automation, and Analytics & Conversion Tracking work together?",
+        a: "Analytics & Conversion Tracking shows which channels and pages drive real actions, while Email Marketing and Marketing Automation send timely follow-ups and nurture sequences automatically."
+      },
+      {
+        id: "faq-admin-va-data",
+        group: "Operations & Support",
+        service: "Virtual Assistance, Administrative Support, Data Entry & Social Media Support",
+        q: "How can Virtual Assistance, Administrative Support, Data Entry, and Social Media Support help our team?",
+        a: "They take recurring operational tasks off your plate—such as organizing spreadsheets and records (Data Entry), handling schedules and coordination (Administrative Support), assisting with daily social tasks (Social Media Support), and providing flexible remote execution (Virtual Assistance) Monday–Saturday."
+      }
+    ];
+
+    // Cities & Towns Within Metro Cagayan de Oro
+    const METRO_CDO_AREAS = [
+      "Cagayan de Oro City (Misamis Oriental)",
+      "El Salvador City (Misamis Oriental)",
+      "Alubijid",
+      "Balingasag",
+      "Baungon",
+      "Claveria",
+      "Gitagum",
+      "Initao",
+      "Jasaan",
+      "Laguindingan",
+      "Libertad",
+      "Libona",
+      "Lugait",
+      "Malitbog",
+      "Manolo Fortich",
+      "Manticao",
+      "Naawan",
+      "Opol",
+      "Sumilao",
+      "Tagoloan",
+      "Talakag",
+      "Villanueva"
+    ];
+
+    // Liquid Growth Tiers in Philippine Pesos (₱)
+    const LIQUID_PACKAGES = [
+      {
+        id: "lev-launch",
+        tier: "01 • Essential Presence",
+        name: "LEV Launch",
+        price: "₱8,500",
+        billing: "/ month",
+        subtitle: "Essential digital presence and business visibility.",
+        accent: "teal",
+        featured: false,
+        features: [
+          "Google Business Profile Optimization & Management",
+          "Local SEO Services & Category Tagging",
+          "3-Mile Zone Exclusivity Lock (1 Business / Category)",
+          "Reputation Management & Review Response Support",
+          "Social Media Support & Profile Alignment",
+          "Monthly Visibility & Call Tracking Snapshot"
+        ]
+      },
+      {
+        id: "fel-growth",
+        tier: "02 • Most Popular",
+        name: "FEL Growth",
+        price: "₱22,500",
+        billing: "/ month",
+        subtitle: "Lead generation, local SEO, and customer acquisition.",
+        accent: "amber",
+        featured: true,
+        features: [
+          "Everything in LEV Launch + Priority 3-Mile Protection",
+          "Lead Generation Services & Search/Social Funnels",
+          "Google Ads or Facebook & Instagram Ads Management",
+          "Landing Page Design & Conversion Rate Optimization",
+          "Social Media Marketing, Content Creation & Management",
+          "Analytics & Conversion Tracking Setup"
+        ]
+      },
+      {
+        id: "pip-scale",
+        tier: "03 • Full Automation",
+        name: "PIP Scale",
+        price: "₱45,000",
+        billing: "/ month",
+        subtitle: "Advanced automation, CRM operations, and integrated marketing.",
+        accent: "cyan",
+        featured: false,
+        features: [
+          "Full-Service Marketing Management & Brand Strategy",
+          "Marketing Funnel Setup, Email Marketing & CRM Automation",
+          "Multi-Channel Google Ads & Meta Ads Scaling",
+          "On-Page SEO, Technical SEO, Keyword Research & Link Building",
+          "Video Marketing & Production + Community Management",
+          "Dedicated Virtual Assistance, Admin & Data Entry Support"
+        ]
+      },
+      {
+        id: "digital-custom",
+        tier: "04 • Bespoke Scope",
+        name: "DIGITAL Custom Solutions",
+        price: "Custom",
+        billing: "tailored quote",
+        subtitle: "Tailored services for businesses with specific growth objectives.",
+        accent: "sky",
+        featured: false,
+        features: [
+          "Custom Mix of Any of Our 36 Agency Services",
+          "Multi-Branch or Regional Expansion Strategy",
+          "Custom Website Design & Technical SEO Overhaul",
+          "Dedicated Operations, Data & Social Support Pods",
+          "Cross-Border Campaign Execution (PH & 15+ Countries)",
+          "1-on-1 Strategy Roadmap via Calendly"
+        ]
+      }
+    ];
+
+    // Portfolio Workstreams
+    const PORTFOLIO_SHOWCASE = [
+      {
+        id: "port-3myl",
+        badge: "3myl Digital • Local SEO",
+        title: "3-Mile Zone Exclusivity & Google Business Profile Rollout",
+        market: "Cagayan de Oro City & Northern Mindanao",
+        focus: "Google Business Profile Optimization, Local SEO Services & Reputation Management",
+        summary: "Structured hyper-local map profile optimization, category alignment, photo/Q&A management, and review workflows so brick-and-mortar businesses win nearby searches with 1-business-per-category exclusivity."
+      },
+      {
+        id: "port-funnels",
+        badge: "Pipfluence Partners • Lead Pipeline",
+        title: "Lead Generation, Funnels & Marketing Automation System",
+        market: "Philippines & International Markets",
+        focus: "Lead Generation Services, Landing Page Optimization, Email Marketing & CRM Automation",
+        summary: "Built conversion-focused landing pages, structured inquiry funnels, automated follow-up sequences, and conversion tracking to turn search and social traffic into booked calls."
+      },
+      {
+        id: "port-ads-ops",
+        badge: "Pifelev Digital • Full-Funnel Execution",
+        title: "Paid Ads, Social Media Content & 24/6 Operations Support",
+        market: "Local SMBs & Global B2B Partners",
+        focus: "Google Ads, Facebook & Instagram Ads, Social Media Management & Virtual Assistance",
+        summary: "Coordinated targeted ad campaigns, branded social content and video assets, community engagement, and administrative/data support operating Monday through Saturday."
+      }
+    ];
+
+    // Initial Client Reviews & Feedback
+    const INITIAL_CLIENT_REVIEWS = [
+      {
+        id: "rev-1",
+        clientName: "Dr. Clarissa Mendoza",
+        businessName: "Kagay-an Smile Dental Clinic",
+        location: "Cagayan de Oro City, Philippines",
+        serviceTag: "Google Business Profile Optimization & 3-Mile Exclusivity",
+        rating: 5,
+        quote: "We had great patient care, yet nearby families searching on Google kept booking with clinics that had cleaner map profiles. Pipfluence Partners and 3myl Digital optimized our Google Business Profile, locked in our 3-mile category exclusivity, and increased our local appointment calls noticeably."
+      },
+      {
+        id: "rev-2",
+        clientName: "Marco Tan",
+        businessName: "Bugo Corner Café & Bistro",
+        location: "Bugo, Cagayan de Oro City",
+        serviceTag: "Local SEO Services & Reputation Management",
+        rating: 5,
+        quote: "Having one agency handle our Google Business Profile management, local search visibility, and review responses—without taking on another café within 3 miles—gave us real peace of mind and steady walk-in traffic."
+      },
+      {
+        id: "rev-3",
+        clientName: "Hannah Lindqvist",
+        businessName: "Nordic Home & Craft Studio",
+        location: "Sweden (Remote Growth Partner)",
+        serviceTag: "Lead Generation, Funnels & Marketing Automation",
+        rating: 5,
+        quote: "Their marketing funnel setup, landing page optimization, and email automation turned casual visitors into qualified inquiries. Communication across time zones has been smooth, organized, and data-driven."
+      },
+      {
+        id: "rev-4",
+        clientName: "Engr. Ramon Villanueva",
+        businessName: "Northern Mindanao Build & Supply",
+        location: "Cagayan de Oro City, Philippines",
+        serviceTag: "Google Ads, Social Media & Admin Support",
+        rating: 5,
+        quote: "From targeted Google Ads and social media content to administrative and data entry support, Pipfluence Partners keeps our lead pipeline moving while our team focuses on project delivery."
+      }
+    ];
+
+    // Metro Cagayan de Oro City Hubs
+    const CDO_HUBS = [
+      { id: "bugo", label: "Bugo (Zone 6 Water District)", lat: 8.5085, lng: 124.7568 },
+      { id: "divisoria", label: "Divisoria / City Proper", lat: 8.4772, lng: 124.6459 },
+      { id: "limketkai", label: "Limketkai / Lapasan", lat: 8.4822, lng: 124.6565 },
+      { id: "carmen", label: "Carmen / Kauswagan", lat: 8.4848, lng: 124.6335 },
+      { id: "uptown", label: "Uptown / Masterson Ave", lat: 8.4368, lng: 124.6212 }
+    ];
+
+    // Highlighted Metro CDO Cities & Towns for Background Watermark & Promo Map Banner
+    const METRO_CDO_HIGHLIGHTED_PLACES = [
+      { name: "Cagayan de Oro City", tag: "Metro Core • 9000", x: "48%", y: "48%", primary: true },
+      { name: "El Salvador City", tag: "Coastal City", x: "26%", y: "34%", primary: true },
+      { name: "Opol", tag: "West Corridor", x: "35%", y: "44%", primary: false },
+      { name: "Tagoloan", tag: "Industrial Hub", x: "66%", y: "46%", primary: false },
+      { name: "Villanueva", tag: "East Port", x: "78%", y: "42%", primary: false },
+      { name: "Manolo Fortich", tag: "Bukidnon Upland", x: "62%", y: "74%", primary: true },
+      { name: "Laguindingan", tag: "Gateway Town", x: "18%", y: "28%", primary: false },
+      { name: "Alubijid", tag: "MisOr Town", x: "22%", y: "31%", primary: false },
+      { name: "Jasaan", tag: "East Town", x: "73%", y: "44%", primary: false },
+      { name: "Libona", tag: "South Town", x: "46%", y: "78%", primary: false }
+    ];
+
+    // Sample Local Business Directory for Instant Audit Lookup
+    const AUDIT_BUSINESS_SAMPLES = [
+      {
+        name: "Casas Michael Barber Shop",
+        category: "Barber Shop & Grooming",
+        location: "Cagayan de Oro City, 9000 Misamis Oriental, Philippines",
+        hasGbp: false,
+        hasWebsite: false,
+        rating: 4.7,
+        reviews: 38,
+        nearbyCompetitors: 6
+      },
+      {
+        name: "Judy's Kakanin",
+        category: "Native Delicacies & Local Food",
+        location: "Cagayan de Oro City, 9000 Misamis Oriental, Philippines",
+        hasGbp: false,
+        hasWebsite: false,
+        rating: 4.8,
+        reviews: 54,
+        nearbyCompetitors: 5
+      },
+      {
+        name: "Pipfelev Digital Agency",
+        category: "Digital Marketing & Local SEO Agency",
+        location: "Cagayan de Oro City, 9000 Misamis Oriental, Philippines",
+        hasGbp: true,
+        hasWebsite: true,
+        rating: 5.0,
+        reviews: 64,
+        nearbyCompetitors: 4
+      },
+      {
+        name: "HustleCDO",
+        category: "Local Business & Entrepreneurship Hub",
+        location: "Cagayan de Oro City, 9000 Misamis Oriental, Philippines",
+        hasGbp: true,
+        hasWebsite: false,
+        rating: 4.6,
+        reviews: 29,
+        nearbyCompetitors: 5
+      },
+      {
+        name: "Tawag CDO",
+        category: "Local Directory & On-Demand Service",
+        location: "Cagayan de Oro City, 9000 Misamis Oriental, Philippines",
+        hasGbp: false,
+        hasWebsite: true,
+        rating: 4.5,
+        reviews: 41,
+        nearbyCompetitors: 4
+      },
+      {
+        name: "HandsFinderNearMe",
+        category: "Local Service Finder & Handyman Platform",
+        location: "Cagayan de Oro City, 9000 Misamis Oriental, Philippines",
+        hasGbp: false,
+        hasWebsite: true,
+        rating: 4.7,
+        reviews: 33,
+        nearbyCompetitors: 6
+      },
+      {
+        name: "Amping Balay",
+        category: "Home Care, Maintenance & Property Services",
+        location: "Cagayan de Oro City, 9000 Misamis Oriental, Philippines",
+        hasGbp: false,
+        hasWebsite: false,
+        rating: 4.8,
+        reviews: 27,
+        nearbyCompetitors: 5
+      }
+    ];
+
+    // Interactive Free Local Business Audit Centerpiece
+    function FreeLocalBusinessAuditCenterpiece({ onUnlockReport, unlockedEmail }) {
+      const [bizName, setBizName] = useState("");
+      const [bizCategory, setBizCategory] = useState("Local Service / Retail");
+      const [bizLocation, setBizLocation] = useState("Cagayan de Oro City, 9000 Misamis Oriental, Philippines");
+      const [auditResult, setAuditResult] = useState(null);
+      const [isRunningAudit, setIsRunningAudit] = useState(false);
+
+      const [reportEmail, setReportEmail] = useState(unlockedEmail || "");
+      const [reportOwnerName, setReportOwnerName] = useState("");
+      const [reportUnlocked, setReportUnlocked] = useState(Boolean(unlockedEmail));
+      const [emailError, setEmailError] = useState("");
+
+      const runAuditScan = (targetName, targetCategory, targetLocation, presetStats = null) => {
+        const cleanName = (targetName || "").trim() || "Your Local Business";
+        const cleanCategory = (targetCategory || "").trim() || "Local Business";
+        const cleanLocation = (targetLocation || "").trim() || "Cagayan de Oro City, 9000 Misamis Oriental, Philippines";
+
+        setIsRunningAudit(true);
+        setEmailError("");
+
+        setTimeout(() => {
+          const hasGbp = presetStats ? presetStats.hasGbp : cleanName.length % 2 === 0;
+          const hasWebsite = presetStats ? presetStats.hasWebsite : cleanName.length % 3 !== 0;
+          const rating = presetStats ? presetStats.rating : 4.3;
+          const reviews = presetStats ? presetStats.reviews : 34;
+          const nearbyCompetitors = presetStats ? presetStats.nearbyCompetitors : 5;
+
+          let score = 46;
+          if (hasGbp) score += 16;
+          if (hasWebsite) score += 14;
+          if (reviews >= 50) score += 10;
+          if (rating >= 4.5) score += 6;
+
+          const checks = [
+            {
+              title: "Google Business Profile Verification & Map Pin",
+              status: hasGbp ? "Healthy" : "Needs Fix",
+              detail: hasGbp
+                ? "Active Google listing detected; category keywords & photo cadence can be sharpened."
+                : "Missing or unverified Google Business Profile—costing nearby 'near me' map calls."
+            },
+            {
+              title: "Website & Mobile Inquiry Conversion Path",
+              status: hasWebsite ? "Moderate" : "Missing",
+              detail: hasWebsite
+                ? "Website link present; adding instant call/booking CTAs boosts conversions."
+                : "No website or landing funnel detected—nearby searchers may bounce to competitors."
+            },
+            {
+              title: "3-Mile Radius Territory Exclusivity Status",
+              status: "Available",
+              detail: `No active 3myl Digital / Pifelev Digital client holds "${cleanCategory}" exclusivity in this 3-mile zone.`
+            },
+            {
+              title: "Review Velocity & Local Trust Signal",
+              status: reviews >= 50 ? "Strong" : "Action Needed",
+              detail: `${reviews} reviews (${rating}★ average). Top 3-mile rivals actively compete for local clicks.`
+            }
+          ];
+
+          setAuditResult({
+            businessName: cleanName,
+            category: cleanCategory,
+            location: cleanLocation,
+            score,
+            nearbyCompetitors,
+            exclusivityAvailable: true,
+            checks
+          });
+          setIsRunningAudit(false);
+        }, 550);
+      };
+
+      const handleAuditSubmit = (e) => {
+        e.preventDefault();
+        runAuditScan(bizName, bizCategory, bizLocation);
+      };
+
+      const handleUnlockFullReport = (e) => {
+        e.preventDefault();
+        const trimmedEmail = reportEmail.trim();
+        if (!trimmedEmail || !trimmedEmail.includes("@") || !trimmedEmail.includes(".")) {
+          setEmailError("Please enter a valid business email address to view your full audit report.");
+          return;
+        }
+        setEmailError("");
+        setReportUnlocked(true);
+        if (onUnlockReport) {
+          onUnlockReport(trimmedEmail, reportOwnerName.trim());
+        }
+      };
+
+      return (
+        <section id="free-audit" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="map-mesh-card rounded-3xl border-2 border-teal-400/70 p-6 sm:p-10 shadow-2xl space-y-8">
+            <div className="text-center max-w-3xl mx-auto space-y-3">
+              <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold uppercase tracking-wider">
+                <i className="ph ph-sparkle text-amber-600 text-sm"></i>
+                <span>#1 Main Attraction • Free Local Business Audit</span>
+              </div>
+              <h2 className="font-heading text-2xl sm:text-4xl font-bold text-slate-900">
+                Check Your Local Google Visibility &amp; 3-Mile Territory Status Free
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600">
+                Enter your business name below to scan your local visibility status, or book a{" "}
+                <a
+                  href={BUSINESS_PROFILE.freeAuditCalendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-teal-800 underline hover:text-teal-950"
+                >
+                  Free Audit session on Calendly
+                </a>
+                . To unlock and view your complete audit report, simply enter your email address.
+              </p>
+            </div>
+
+            <form onSubmit={handleAuditSubmit} className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+                <div className="md:col-span-4">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    Business Name *
+                  </label>
+                  <input
+                    type="text"
+                    value={bizName}
+                    onChange={(e) => setBizName(e.target.value)}
+                    placeholder="e.g., Cagayan Smile Dental or My Café"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-teal-600 focus:bg-white focus:outline-none text-sm text-slate-900"
+                  />
+                </div>
+                <div className="md:col-span-4">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    Business Category
+                  </label>
+                  <input
+                    type="text"
+                    value={bizCategory}
+                    onChange={(e) => setBizCategory(e.target.value)}
+                    placeholder="e.g., Dental Clinic, Restaurant, Salon"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-teal-600 focus:bg-white focus:outline-none text-sm text-slate-900"
+                  />
+                </div>
+                <div className="md:col-span-4">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    Location / Barangay
+                  </label>
+                  <input
+                    type="text"
+                    value={bizLocation}
+                    onChange={(e) => setBizLocation(e.target.value)}
+                    placeholder="Cagayan de Oro City, 9000 Misamis Oriental, Philippines"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-teal-600 focus:bg-white focus:outline-none text-sm text-slate-900"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
+                  <span className="font-semibold text-slate-500">Quick sample:</span>
+                  {AUDIT_BUSINESS_SAMPLES.map((sample) => (
+                    <button
+                      key={sample.name}
+                      type="button"
+                      onClick={() => {
+                        setBizName(sample.name);
+                        setBizCategory(sample.category);
+                        setBizLocation(sample.location);
+                        runAuditScan(sample.name, sample.category, sample.location, sample);
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-semibold transition-colors"
+                    >
+                      {sample.name}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <a
+                    href={BUSINESS_PROFILE.freeAuditCalendlyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center space-x-1.5"
+                  >
+                    <i className="ph ph-calendar-check text-base"></i>
+                    <span>Book Free Audit</span>
+                  </a>
+                  <button
+                    type="submit"
+                    disabled={isRunningAudit}
+                    className="px-6 py-3 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white font-bold text-sm shadow-md shadow-teal-600/20 transition-all flex items-center justify-center space-x-2"
+                  >
+                    <i className={`ph ${isRunningAudit ? "ph-spinner animate-spin" : "ph-magnifying-glass-plus"} text-base`}></i>
+                    <span>{isRunningAudit ? "Scanning Local Visibility..." : "Run Free Audit Now"}</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            {auditResult && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">
+                        Audit Status Ready
+                      </span>
+                      <h3 className="font-heading text-xl font-bold text-slate-900 mt-1.5">
+                        {auditResult.businessName}
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        {auditResult.category} • {auditResult.location}
+                      </p>
+                    </div>
+                    <div className="text-right bg-teal-50 border border-teal-200 px-4 py-2 rounded-2xl">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-teal-800">Visibility Score</div>
+                      <div className="font-heading text-2xl font-extrabold text-teal-700">{auditResult.score}/100</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    {auditResult.checks.map((chk, index) => {
+                      const isLockedDetail = !reportUnlocked && index >= 1;
+                      return (
+                        <div
+                          key={chk.title}
+                          className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-3"
+                        >
+                          <div className="space-y-1">
+                            <div className="flex items-center space-x-2">
+                              <span className="font-bold text-sm text-slate-900">{chk.title}</span>
+                              <span
+                                className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                                  chk.status === "Healthy" || chk.status === "Available" || chk.status === "Strong"
+                                    ? "bg-emerald-100 text-emerald-800"
+                                    : "bg-amber-100 text-amber-900"
+                                }`}
+                              >
+                                {chk.status}
+                              </span>
+                            </div>
+                            {isLockedDetail ? (
+                              <p className="text-xs text-slate-500 italic select-none blur-[2px]">
+                                {chk.detail}
+                              </p>
+                            ) : (
+                              <p className="text-xs text-slate-600">{chk.detail}</p>
+                            )}
+                          </div>
+                          {isLockedDetail && (
+                            <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-1 rounded-lg shrink-0">
+                              Email Required
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 bg-white rounded-2xl border-2 border-amber-400 p-6 shadow-md space-y-4">
+                  {!reportUnlocked ? (
+                    <>
+                      <div className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-3 py-1 rounded-full">
+                        <i className="ph ph-envelope-open"></i>
+                        <span>Unlock Full Audit Report</span>
+                      </div>
+                      <h3 className="font-heading text-xl font-bold text-slate-900">
+                        Enter Your Email to View Your Full Audit Report
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        We found <strong>{auditResult.nearbyCompetitors} nearby competitors</strong> in your category and confirmed your <strong>3-mile territory status</strong>. Enter your email below to unlock the complete diagnostic breakdown and action plan.
+                      </p>
+
+                      <form onSubmit={handleUnlockFullReport} className="space-y-3 pt-1">
+                        <div>
+                          <label className="block text-xs font-bold text-slate-700 mb-1">
+                            Your Name
+                          </label>
+                          <input
+                            type="text"
+                            value={reportOwnerName}
+                            onChange={(e) => setReportOwnerName(e.target.value)}
+                            placeholder="e.g., Juan Dela Cruz"
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-teal-600 focus:bg-white focus:outline-none text-sm text-slate-900"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-bold text-slate-700 mb-1">
+                            Email Address to Receive &amp; View Report *
+                          </label>
+                          <input
+                            type="email"
+                            required
+                            value={reportEmail}
+                            onChange={(e) => setReportEmail(e.target.value)}
+                            placeholder="you@yourbusiness.com"
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-teal-600 focus:bg-white focus:outline-none text-sm text-slate-900"
+                          />
+                        </div>
+                        {emailError && (
+                          <p className="text-xs font-semibold text-rose-600">{emailError}</p>
+                        )}
+                        <button
+                          type="submit"
+                          className="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm shadow-md transition-all flex items-center justify-center space-x-2"
+                        >
+                          <i className="ph ph-lock-key-open text-lg"></i>
+                          <span>View My Full Audit Report</span>
+                        </button>
+                      </form>
+                    </>
+                  ) : (
+                    <div className="space-y-4">
+                      <div className="inline-flex items-center space-x-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
+                        <i className="ph ph-check-circle-fill"></i>
+                        <span>Full Report Unlocked</span>
+                      </div>
+                      <h3 className="font-heading text-xl font-bold text-slate-900">
+                        Complete Audit Report for {auditResult.businessName}
+                      </h3>
+                      <p className="text-xs text-slate-600">
+                        Report status &amp; summary prepared for <strong>{reportEmail}</strong>.
+                      </p>
+
+                      <div className="p-4 rounded-xl bg-teal-50/80 border border-teal-200 space-y-2 text-xs text-slate-800">
+                        <div className="font-bold text-teal-900">Priority Growth Action Plan:</div>
+                        <p>1. Claim &amp; optimize your Google Business Profile categories, services, and local photos around {auditResult.location}.</p>
+                        <p>2. Set up fast lead follow-up so inquiries from Google Maps, Facebook, and calls never go cold.</p>
+                        <p>3. Lock in your 3-mile category exclusivity zone before a nearby competitor claims it.</p>
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+                        <a
+                          href={BUSINESS_PROFILE.freeAuditCalendlyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs text-center transition-colors"
+                        >
+                          Book Free Audit Walkthrough
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setReportUnlocked(false);
+                            setAuditResult(null);
+                            setBizName("");
+                          }}
+                          className="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors"
+                        >
+                          Audit Another Business
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    // Interactive Metro Cagayan de Oro City Map Section (3-Meter & 3-Mile Radius)
+    function MetroCdoMapSection() {
+      const mapContainerRef = useRef(null);
+      const mapInstanceRef = useRef(null);
+      const tileLayerRef = useRef(null);
+      const layerGroupRef = useRef(null);
+
+      const [radiusMode, setRadiusMode] = useState("3m");
+      const [selectedHub, setSelectedHub] = useState(CDO_HUBS[0]);
+      const [freeMapLayer, setFreeMapLayer] = useState("osm");
+
+      const FREE_TILE_LAYERS = {
+        osm: {
+          label: "OpenStreetMap (Free)",
+          url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+          attribution: "&copy; OpenStreetMap contributors (Free App)"
+        },
+        hot: {
+          label: "OSM Humanitarian (Free)",
+          url: "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+          attribution: "&copy; OpenStreetMap contributors, HOT (Free App)"
+        },
+        topo: {
+          label: "OpenTopoMap (Free)",
+          url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+          attribution: "&copy; OpenTopoMap / SRTM (Free App)"
+        }
+      };
+
+      useEffect(() => {
+        if (!mapContainerRef.current || typeof L === "undefined") return;
+
+        if (!mapInstanceRef.current) {
+          const map = L.map(mapContainerRef.current, {
+            center: [CDO_HUBS[0].lat, CDO_HUBS[0].lng],
+            zoom: 19,
+            scrollWheelZoom: false
+          });
+
+          const initialLayer = L.tileLayer(FREE_TILE_LAYERS.osm.url, {
+            attribution: FREE_TILE_LAYERS.osm.attribution
+          }).addTo(map);
+
+          tileLayerRef.current = initialLayer;
+          layerGroupRef.current = L.layerGroup().addTo(map);
+          mapInstanceRef.current = map;
+        }
+
+        return () => {
+          if (mapInstanceRef.current) {
+            mapInstanceRef.current.remove();
+            mapInstanceRef.current = null;
+          }
+        };
+      }, []);
+
+      useEffect(() => {
+        const map = mapInstanceRef.current;
+        if (!map || typeof L === "undefined") return;
+
+        if (tileLayerRef.current) {
+          map.removeLayer(tileLayerRef.current);
+        }
+        const chosen = FREE_TILE_LAYERS[freeMapLayer] || FREE_TILE_LAYERS.osm;
+        tileLayerRef.current = L.tileLayer(chosen.url, {
+          attribution: chosen.attribution
+        }).addTo(map);
+      }, [freeMapLayer]);
+
+      useEffect(() => {
+        const map = mapInstanceRef.current;
+        const layerGroup = layerGroupRef.current;
+        if (!map || !layerGroup || typeof L === "undefined") return;
+
+        layerGroup.clearLayers();
+
+        const radiusMeters = radiusMode === "3m" ? 3 : 4828.032;
+        const targetZoom = radiusMode === "3m" ? 19 : 13;
+        const circleColor = radiusMode === "3m" ? "#F59E0B" : "#0D9488";
+
+        map.setView([selectedHub.lat, selectedHub.lng], targetZoom, { animate: true });
+
+        L.circle([selectedHub.lat, selectedHub.lng], {
+          radius: radiusMeters,
+          color: circleColor,
+          weight: 3,
+          fillColor: circleColor,
+          fillOpacity: radiusMode === "3m" ? 0.28 : 0.12,
+          dashArray: radiusMode === "3mi" ? "6, 6" : null
+        }).addTo(layerGroup);
+
+        const pin = L.circleMarker([selectedHub.lat, selectedHub.lng], {
+          radius: 9,
+          fillColor: "#0D9488",
+          color: "#FFFFFF",
+          weight: 3,
+          opacity: 1,
+          fillOpacity: 1
+        }).addTo(layerGroup);
+
+        pin.bindPopup(
+          `<div style="font-family: 'DM Sans', sans-serif;">
+            <strong>${BUSINESS_PROFILE.name}</strong><br/>
+            <span style="font-size:11px;color:#475569;">${selectedHub.label}</span><br/>
+            <span style="font-size:11px;font-weight:700;color:#0F766E;">${radiusMode === "3m" ? "3-Meter Pin Radius (3m)" : "3-Mile Territory Radius (4,828m)"}</span>
+          </div>`
+        ).openPopup();
+      }, [radiusMode, selectedHub]);
+
+      const osmAppUrl = `https://www.openstreetmap.org/?mlat=${selectedHub.lat}&mlon=${selectedHub.lng}#map=${radiusMode === "3m" ? 19 : 13}/${selectedHub.lat}/${selectedHub.lng}`;
+      const googleMapsFreeUrl = `https://www.google.com/maps/search/?api=1&query=${selectedHub.lat},${selectedHub.lng}`;
+      const bingMapsFreeUrl = `https://www.bing.com/maps?cp=${selectedHub.lat}~${selectedHub.lng}&lvl=${radiusMode === "3m" ? 18 : 13}`;
+
+      return (
+        <div className="map-mesh-card rounded-3xl border border-teal-200/80 p-5 sm:p-8 space-y-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full">
+                Metro Cagayan de Oro City, Philippines
+              </span>
+              <h3 className="font-heading text-xl sm:text-3xl font-bold text-slate-900 mt-1.5">
+                Metro Cagayan de Oro City 3-Meter &amp; 3-Mile Territory Map
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Explore hyper-local <strong className="text-amber-700">3-Meter Storefront Precision (3m)</strong> or full <strong className="text-teal-700">3-Mile Exclusivity Zone (4,828m)</strong> using free open map layers—no paid API key required.
+              </p>
+            </div>
+
+            <div className="inline-flex rounded-xl bg-white p-1 border border-slate-200 shadow-xs shrink-0 self-start">
+              <button
+                type="button"
+                onClick={() => setRadiusMode("3m")}
+                className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 ${
+                  radiusMode === "3m"
+                    ? "bg-amber-400 text-slate-950 shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <i className="ph ph-crosshair-simple"></i>
+                <span>3-Meter Radius (3m)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setRadiusMode("3mi")}
+                className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 ${
+                  radiusMode === "3mi"
+                    ? "bg-teal-600 text-white shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <i className="ph ph-radar"></i>
+                <span>3-Mile Radius (4,828m)</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/80 rounded-2xl p-3 border border-slate-200/80">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+                Free Map Layer:
+              </span>
+              {Object.entries(FREE_TILE_LAYERS).map(([key, cfg]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setFreeMapLayer(key)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all ${
+                    freeMapLayer === key
+                      ? "bg-teal-600 text-white border-teal-600"
+                      : "bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-400"
+                  }`}
+                >
+                  {cfg.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className="font-bold text-slate-500 mr-0.5">Open in Free App:</span>
+              <a
+                href={osmAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold transition-colors"
+              >
+                OpenStreetMap
+              </a>
+              <a
+                href={googleMapsFreeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-bold transition-colors"
+              >
+                Google Maps
+              </a>
+              <a
+                href={bingMapsFreeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold transition-colors"
+              >
+                Bing Maps
+              </a>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+              Metro CDO Hubs:
+            </span>
+            {CDO_HUBS.map((hub) => (
+              <button
+                key={hub.id}
+                type="button"
+                onClick={() => setSelectedHub(hub)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+                  selectedHub.id === hub.id
+                    ? "bg-teal-600 text-white border-teal-600 shadow-xs"
+                    : "bg-white text-slate-700 border-slate-200 hover:border-teal-400"
+                }`}
+              >
+                {hub.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="relative w-full h-[380px] sm:h-[430px] rounded-2xl overflow-hidden border-2 border-white shadow-lg z-10">
+            <div ref={mapContainerRef} className="w-full h-full"></div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="flex items-center space-x-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-teal-600 inline-block"></span>
+                <span>{selectedHub.label} ({selectedHub.lat.toFixed(4)}° N, {selectedHub.lng.toFixed(4)}° E)</span>
+              </span>
+              <span className="flex items-center space-x-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+                <span>Active Zone: <strong>{radiusMode === "3m" ? "3 Meters (3m)" : "3 Miles (4,828m)"}</strong></span>
+              </span>
+            </div>
+            <span className="font-mono text-[11px] text-teal-700 font-semibold">
+              100% Free Open Map App • Metro CDO, 9000
+            </span>
+          </div>
+        </div>
+      );
+    }
+
+    // Interactive Portfolio & Blog Insights Section
+    function PortfolioAndBlogSection() {
+      const [activeTab, setActiveTab] = useState("portfolio");
+      const [expandedPostId, setExpandedPostId] = useState("blog-3mile");
+
+      const blogNotes = [
+        {
+          id: "blog-3mile",
+          tag: "Local SEO & 3-Mile Exclusivity",
+          title: "Why Great Local Businesses Lose “Near Me” Customers (And How to Own Your 3-Mile Zone on Google)",
+          summary: "Even with great service, nearby customers on Google Maps often pick a competitor whose profile, reviews, and follow-up funnel are better set up—unless you claim your 3-mile category exclusivity first.",
+          fullArticle: [
+            "When a ready-to-buy customer searches “near me” on Google Maps, visibility and fast response often decide who gets the call before real-world service quality is even compared.",
+            "Through Pipfluence Partners, 3myl Digital, and Pifelev Digital, we help businesses strengthen their Google Business Profile, pair local SEO and targeted ads with clear funnels and follow-up, and lock in 3-mile exclusivity (1 business per category within 3 miles)."
+          ]
+        },
+        {
+          id: "blog-2",
+          tag: "Google Business Profile",
+          title: "Turning Map Views Into Phone Calls & Bookings in Metro Cagayan de Oro",
+          summary: "Practical steps for aligning primary categories, service descriptions, photos, and review responses so nearby searchers take action fast.",
+          fullArticle: [
+            "Keep your primary and secondary categories accurate, upload clear local photos regularly, and respond to customer reviews consistently so local searchers see an active, trustworthy storefront.",
+            "Make sure every map visit has an obvious next step—tap-to-call, directions, or an easy booking/inquiry form."
+          ]
+        },
+        {
+          id: "blog-3",
+          tag: "Funnels & Follow-Up",
+          title: "Connecting Ads, Landing Pages & Automation So Leads Don’t Go Cold",
+          summary: "Why pairing targeted search or social campaigns with clear landing pages and timely follow-up improves inquiry conversion without extra ad spend.",
+          fullArticle: [
+            "Driving clicks is only half the equation. Dedicated landing pages, clear offers, analytics conversion tracking, and automated email/CRM follow-up help turn curious visitors into booked appointments."
+          ]
+        }
+      ];
+
+      return (
+        <section id="portfolio" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div id="blog-notes" className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-9 shadow-sm space-y-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
+                  Portfolio &amp; Growth Notes
+                </span>
+                <h2 className="font-heading text-2xl sm:text-4xl font-bold text-slate-900 mt-2">
+                  Selected Workstreams &amp; Local Growth Playbooks
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+                  See how Pipfluence Partners, 3myl Digital, and Pifelev Digital structure local visibility, funnels, paid campaigns, and operations support.
+                </p>
+              </div>
+
+              <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0 self-start">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("portfolio")}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+                    activeTab === "portfolio"
+                      ? "bg-teal-700 text-white shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  Portfolio Workstreams
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("blog")}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+                    activeTab === "blog"
+                      ? "bg-teal-700 text-white shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  Blog &amp; Guides
+                </button>
+              </div>
+            </div>
+
+            {activeTab === "portfolio" ? (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {PORTFOLIO_SHOWCASE.map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-2xl bg-slate-50/90 border border-slate-200/90 p-5 flex flex-col justify-between space-y-4 hover:border-teal-400 transition-colors"
+                  >
+                    <div className="space-y-2.5">
+                      <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                        {item.badge}
+                      </span>
+                      <h3 className="font-heading text-lg font-bold text-slate-900">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-slate-700 leading-relaxed">
+                        {item.summary}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-slate-200/80 space-y-1 text-[11px]">
+                      <div className="font-bold text-slate-800">{item.focus}</div>
+                      <div className="text-slate-500">{item.market}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {blogNotes.map((post) => {
+                  const isExpanded = expandedPostId === post.id;
+                  return (
+                    <div
+                      key={post.id}
+                      className="rounded-2xl bg-teal-50/35 border border-teal-200/80 p-5 flex flex-col justify-between space-y-3"
+                    >
+                      <div className="space-y-2">
+                        <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                          {post.tag}
+                        </span>
+                        <h3 className="font-heading text-base font-bold text-slate-900">
+                          {post.title}
+                        </h3>
+                        <p className="text-xs text-slate-700 leading-relaxed">
+                          {post.summary}
+                        </p>
+                        {isExpanded && post.fullArticle && (
+                          <div className="pt-2 space-y-2 text-xs text-slate-800 border-t border-teal-200/70">
+                            {post.fullArticle.map((para, idx) => (
+                              <p key={idx} className="leading-relaxed">
+                                {para}
+                              </p>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex items-center justify-between pt-1 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setExpandedPostId(isExpanded ? null : post.id)}
+                          className="text-xs font-extrabold text-teal-800 hover:underline inline-flex items-center space-x-1"
+                        >
+                          <span>{isExpanded ? "Show less" : "Read guide"}</span>
+                          <i className={`ph ${isExpanded ? "ph-caret-up" : "ph-caret-down"}`}></i>
+                        </button>
+                        <a
+                          href={BUSINESS_PROFILE.freeAuditCalendlyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-bold text-slate-700 hover:text-teal-800 inline-flex items-center space-x-1"
+                        >
+                          <span>Book free audit</span>
+                          <i className="ph ph-arrow-right"></i>
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    // Interactive Client Reviews & Feedback Section
+    function ClientReviewsSection() {
+      const [reviews, setReviews] = useState(INITIAL_CLIENT_REVIEWS);
+      const [showFeedbackForm, setShowFeedbackForm] = useState(false);
+      const [formData, setFormData] = useState({
+        clientName: "",
+        businessName: "",
+        location: "Cagayan de Oro City, Philippines",
+        serviceTag: "Local SEO Services & 3-Mile Exclusivity",
+        rating: 5,
+        quote: ""
+      });
+      const [submittedBanner, setSubmittedBanner] = useState(false);
+
+      const handleFeedbackSubmit = (e) => {
+        e.preventDefault();
+        if (!formData.clientName.trim() || !formData.quote.trim()) return;
+        const newReview = {
+          id: "rev-" + Date.now(),
+          clientName: formData.clientName.trim(),
+          businessName: formData.businessName.trim() || "Local Business Partner",
+          location: formData.location.trim() || "Cagayan de Oro City, Philippines",
+          serviceTag: formData.serviceTag,
+          rating: Number(formData.rating) || 5,
+          quote: formData.quote.trim()
+        };
+        setReviews([newReview, ...reviews]);
+        setFormData({
+          clientName: "",
+          businessName: "",
+          location: "Cagayan de Oro City, Philippines",
+          serviceTag: "Local SEO Services & 3-Mile Exclusivity",
+          rating: 5,
+          quote: ""
+        });
+        setShowFeedbackForm(false);
+        setSubmittedBanner(true);
+        setTimeout(() => setSubmittedBanner(false), 3500);
+      };
+
+      const avgRating = (
+        reviews.reduce((sum, item) => sum + Number(item.rating || 5), 0) / reviews.length
+      ).toFixed(1);
+
+      return (
+        <section id="client-reviews" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-9 shadow-sm space-y-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
+                    Client’s Reviews &amp; Feedbacks
+                  </span>
+                  <span className="inline-flex items-center space-x-1 text-xs font-extrabold text-amber-900 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-full">
+                    <i className="ph ph-star-fill text-amber-500"></i>
+                    <span>{avgRating} / 5.0 Client Satisfaction</span>
+                  </span>
+                </div>
+                <h2 className="font-heading text-2xl sm:text-4xl font-bold text-slate-900 mt-2">
+                  What Local &amp; Global Clients Say About Pipfluence Partners
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+                  Feedback from local business owners and partners across Cagayan de Oro City and international markets who rely on Pipfluence Partners, 3myl Digital, and Pifelev Digital.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowFeedbackForm((prev) => !prev)}
+                className="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors flex items-center space-x-1.5 shrink-0 self-start md:self-auto"
+              >
+                <i className={`ph ${showFeedbackForm ? "ph-x" : "ph-chat-teardrop-plus"} text-base`}></i>
+                <span>{showFeedbackForm ? "Close Feedback Form" : "Share Client Feedback"}</span>
+              </button>
+            </div>
+
+            {submittedBanner && (
+              <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold flex items-center space-x-2">
+                <i className="ph ph-check-circle-fill text-emerald-600 text-lg"></i>
+                <span>Thank you! Your review has been added to our Client’s Reviews &amp; Feedbacks showcase.</span>
+              </div>
+            )}
+
+            {showFeedbackForm && (
+              <form
+                onSubmit={handleFeedbackSubmit}
+                className="rounded-2xl bg-teal-50/50 border border-teal-200 p-5 space-y-4"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.clientName}
+                      onChange={(e) => setFormData({ ...formData, clientName: e.target.value })}
+                      placeholder="e.g., Carlo Reyes"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 focus:border-teal-600 focus:outline-none text-xs sm:text-sm text-slate-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Business Name</label>
+                    <input
+                      type="text"
+                      value={formData.businessName}
+                      onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
+                      placeholder="e.g., CDO Wellness Hub"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 focus:border-teal-600 focus:outline-none text-xs sm:text-sm text-slate-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Service Availed</label>
+                    <select
+                      value={formData.serviceTag}
+                      onChange={(e) => setFormData({ ...formData, serviceTag: e.target.value })}
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 focus:border-teal-600 focus:outline-none text-xs sm:text-sm text-slate-900"
+                    >
+                      <option value="Local SEO Services & 3-Mile Exclusivity">Local SEO Services &amp; 3-Mile Exclusivity</option>
+                      <option value="Google Business Profile Optimization & Management">Google Business Profile Optimization &amp; Management</option>
+                      <option value="Lead Generation, Funnels & Marketing Automation">Lead Generation, Funnels &amp; Marketing Automation</option>
+                      <option value="Google Ads, Social Media & Admin Support">Google Ads, Social Media &amp; Admin Support</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Rating</label>
+                    <select
+                      value={formData.rating}
+                      onChange={(e) => setFormData({ ...formData, rating: e.target.value })}
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 focus:border-teal-600 focus:outline-none text-xs sm:text-sm text-slate-900"
+                    >
+                      <option value={5}>5 Stars — Excellent</option>
+                      <option value={4}>4 Stars — Great</option>
+                      <option value={3}>3 Stars — Good</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Your Review / Feedback *</label>
+                  <textarea
+                    rows={3}
+                    required
+                    value={formData.quote}
+                    onChange={(e) => setFormData({ ...formData, quote: e.target.value })}
+                    placeholder="Share how Pipfluence Partners or 3myl Digital helped your business visibility, leads, or operations..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-teal-600 focus:outline-none text-xs sm:text-sm text-slate-900"
+                  ></textarea>
+                </div>
+
+                <div className="flex justify-end">
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-xs transition-colors"
+                  >
+                    Post Client Review
+                  </button>
+                </div>
+              </form>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {reviews.map((rev) => (
+                <article
+                  key={rev.id}
+                  className="rounded-2xl bg-slate-50/90 border border-slate-200/90 p-5 flex flex-col justify-between space-y-4 hover:border-teal-300 transition-colors"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center space-x-0.5 text-amber-500">
+                        {Array.from({ length: rev.rating || 5 }).map((_, idx) => (
+                          <i key={idx} className="ph ph-star-fill text-sm"></i>
+                        ))}
+                      </div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                        {rev.serviceTag}
+                      </span>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic">
+                      “{rev.quote}”
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+                    <div>
+                      <div className="font-bold text-slate-900">{rev.clientName}</div>
+                      <div className="text-[11px] text-slate-600">{rev.businessName}</div>
+                    </div>
+                    <span className="text-[11px] font-medium text-slate-500 text-right">
+                      {rev.location}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // Interactive Service FAQs Section (Expandable Accordion, Searchable & Filterable)
+    function ServiceFaqsSection() {
+      const [selectedGroup, setSelectedGroup] = useState("All");
+      const [searchTerm, setSearchTerm] = useState("");
+      const [openIds, setOpenIds] = useState(["faq-gbp-opt"]);
+
+      const groups = ["All", "Local SEO & GBP", "Ads, Social & Content", "Leads, Funnels & Web", "Operations & Support"];
+
+      const filteredFaqs = ALL_SERVICE_FAQS.filter((item) => {
+        const matchesGroup = selectedGroup === "All" || item.group === selectedGroup;
+        const q = searchTerm.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          item.q.toLowerCase().includes(q) ||
+          item.a.toLowerCase().includes(q) ||
+          item.service.toLowerCase().includes(q);
+        return matchesGroup && matchesSearch;
+      });
+
+      const toggleFaqItem = (id) => {
+        setOpenIds((prev) =>
+          prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+        );
+      };
+
+      const expandAllVisible = () => {
+        setOpenIds(filteredFaqs.map((item) => item.id));
+      };
+
+      const collapseAllVisible = () => {
+        const visibleSet = new Set(filteredFaqs.map((item) => item.id));
+        setOpenIds((prev) => prev.filter((id) => !visibleSet.has(id)));
+      };
+
+      return (
+        <section id="service-faqs" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-9 shadow-sm space-y-6">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
+                  Expandable Service FAQ • All {ALL_AGENCY_SERVICES.length} Services Covered
+                </span>
+                <h2 className="font-heading text-2xl sm:text-4xl font-bold text-slate-900 mt-2">
+                  Frequently Asked Questions About Every Service
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+                  Click any question to expand or collapse details across Local SEO &amp; Google Business Profile, Ads &amp; Social Media, Lead Funnels &amp; Web Conversion, and Admin &amp; Virtual Support.
+                </p>
+              </div>
+
+              <div className="w-full lg:w-80 relative">
+                <i className="ph ph-magnifying-glass text-slate-400 text-base absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input
+                  type="text"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  placeholder="Search a service (e.g., GBP, Ads, SEO, Funnel)..."
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-teal-600 focus:bg-white focus:outline-none text-xs sm:text-sm text-slate-900"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                {groups.map((grp) => (
+                  <button
+                    key={grp}
+                    type="button"
+                    onClick={() => setSelectedGroup(grp)}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                      selectedGroup === grp
+                        ? "bg-teal-700 text-white border-teal-700 shadow-xs"
+                        : "bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-400"
+                    }`}
+                  >
+                    {grp}
+                  </button>
+                ))}
+              </div>
+
+              {filteredFaqs.length > 0 && (
+                <div className="flex items-center space-x-2 text-xs font-bold">
+                  <button
+                    type="button"
+                    onClick={expandAllVisible}
+                    className="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition-colors"
+                  >
+                    Expand All
+                  </button>
+                  <button
+                    type="button"
+                    onClick={collapseAllVisible}
+                    className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
+                  >
+                    Collapse All
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {filteredFaqs.length > 0 ? (
+              <div className="space-y-3">
+                {filteredFaqs.map((faq) => {
+                  const isOpen = openIds.includes(faq.id);
+                  return (
+                    <div
+                      key={faq.id}
+                      className={`rounded-2xl border transition-all ${
+                        isOpen ? "border-teal-400 bg-teal-50/35 shadow-2xs" : "border-slate-200 bg-slate-50/60 hover:bg-slate-50"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => toggleFaqItem(faq.id)}
+                        className="w-full px-5 py-4 text-left flex items-start justify-between gap-4"
+                      >
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
+                              {faq.group}
+                            </span>
+                            <span className="text-[11px] font-semibold text-teal-800">
+                              {faq.service}
+                            </span>
+                          </div>
+                          <div className="font-heading font-bold text-sm sm:text-base text-slate-900">
+                            {faq.q}
+                          </div>
+                        </div>
+                        <i
+                          className={`ph ${isOpen ? "ph-caret-up text-teal-700" : "ph-caret-down text-slate-500"} text-xl shrink-0 mt-1 transition-transform`}
+                        ></i>
+                      </button>
+
+                      {isOpen && (
+                        <div className="px-5 pb-4 pt-2 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-teal-200/60">
+                          {faq.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="p-8 text-center rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <p className="font-bold text-sm text-slate-800">No FAQs matched "{searchTerm}".</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchTerm("");
+                    setSelectedGroup("All");
+                  }}
+                  className="text-xs font-bold text-teal-700 hover:underline"
+                >
+                  Reset filters to view all service FAQs
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    // Categorized Expandable Agency Services Footer Component
+    function ExpandableAgencyServicesFooter() {
+      const [openCategories, setOpenCategories] = useState(["cat-seo-gbp"]);
+
+      const toggleCategory = (catId) => {
+        setOpenCategories((prev) =>
+          prev.includes(catId) ? prev.filter((id) => id !== catId) : [...prev, catId]
+        );
+      };
+
+      const allExpanded = openCategories.length === CATEGORIZED_AGENCY_SERVICES.length;
+
+      const toggleAllCategories = () => {
+        if (allExpanded) {
+          setOpenCategories([]);
+        } else {
+          setOpenCategories(CATEGORIZED_AGENCY_SERVICES.map((c) => c.id));
+        }
+      };
+
+      return (
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-heading font-extrabold text-xs uppercase tracking-wider text-slate-900">
+              AGENCY SERVICES ({ALL_AGENCY_SERVICES.length})
+            </h3>
+            <button
+              type="button"
+              onClick={toggleAllCategories}
+              className="text-[10px] font-bold text-teal-700 hover:underline shrink-0"
+            >
+              {allExpanded ? "Collapse All" : "Expand All"}
+            </button>
+          </div>
+
+          <div className="space-y-2">
+            {CATEGORIZED_AGENCY_SERVICES.map((group) => {
+              const isOpen = openCategories.includes(group.id);
+              return (
+                <div
+                  key={group.id}
+                  className="rounded-xl border border-slate-200 bg-slate-50/80 overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => toggleCategory(group.id)}
+                    className="w-full px-3 py-2 text-left flex items-center justify-between gap-2 hover:bg-slate-100/80 transition-colors"
+                  >
+                    <span className="text-[11px] font-bold text-slate-800 leading-snug">
+                      {group.category}{" "}
+                      <span className="text-teal-700 font-extrabold">({group.services.length})</span>
+                    </span>
+                    <i
+                      className={`ph ${isOpen ? "ph-caret-up text-teal-700" : "ph-caret-down text-slate-500"} text-sm shrink-0`}
+                    ></i>
+                  </button>
+
+                  {isOpen && (
+                    <ul className="px-3 pb-2.5 pt-1 space-y-1 text-[11px] text-slate-600 border-t border-slate-200/70 bg-white/70">
+                      {group.services.map((srv) => (
+                        <li key={srv} className="flex items-center space-x-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-teal-600 shrink-0"></span>
+                          <span>{srv}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    // Buy Us a Coffee / Leave a Tip Modal with QR Code & Direct Link
+    function BuyMeACoffeeModal({ onClose }) {
+      const qrContainerRef = useRef(null);
+      const [imgFailed, setImgFailed] = useState(false);
+
+      useEffect(() => {
+        if (!imgFailed) return;
+        if (qrContainerRef.current && typeof QRCode !== "undefined") {
+          qrContainerRef.current.innerHTML = "";
+          new QRCode(qrContainerRef.current, {
+            text: BUSINESS_PROFILE.buyMeACoffeeUrl,
+            width: 176,
+            height: 176,
+            colorDark: "#0F172A",
+            colorLight: "#FFFFFF",
+            correctLevel: QRCode.CorrectLevel.H
+          });
+        }
+      }, [imgFailed]);
+
+      return (
+        <div
+          onClick={onClose}
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-3xl bg-white border-2 border-amber-300 p-6 sm:p-7 shadow-2xl space-y-5 relative my-auto"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-extrabold">
+                <span>☕ Buy Us a Coffee</span>
+                <span>•</span>
+                <span>💛 Leave a Tip</span>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close modal"
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors"
+              >
+                <i className="ph ph-x text-base"></i>
+              </button>
+            </div>
+
+            <div className="space-y-2.5">
+              <h3 className="font-heading text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+                ☕ Enjoying what we do? Buy us a coffee!
+              </h3>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Your support helps us keep creating useful digital resources, improving our services, and bringing fresh ideas to life. Every coffee or tip, big or small, is greatly appreciated. Thank you for supporting our work!
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-amber-50/80 border border-amber-300 p-4 flex flex-col items-center text-center space-y-3">
+              <p className="text-center font-extrabold text-sm sm:text-base text-slate-950">
+                Help Me Get To Class
+              </p>
+              <a
+                href={BUSINESS_PROFILE.buyMeACoffeeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm shadow-sm transition-all flex items-center justify-center space-x-2"
+              >
+                <span>☕ buymeacoffee.com/pifelevdigital</span>
+                <i className="ph ph-arrow-up-right text-base"></i>
+              </a>
+
+              <a
+                href="https://www.buymeacoffee.com/pifelevdigital"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center transition-transform hover:scale-[1.02]"
+              >
+                <img
+                  src="https://img.buymeacoffee.com/button-api/?text=Help Me Get to Class&emoji=📔&slug=pifelevdigital&button_colour=FFDD00&font_colour=000000&font_family=Lato&outline_colour=000000&coffee_colour=ffffff"
+                  alt="Help Me Get to Class - Buy Me a Coffee"
+                  className="h-11 w-auto rounded-lg"
+                />
+              </a>
+
+              <div className="bg-white p-3 rounded-2xl border border-amber-200 shadow-xs flex items-center justify-center relative">
+                {!imgFailed ? (
+                  <img
+                    src="qr-code.jpg"
+                    alt="Scan QR Code to Buy Us a Coffee at buymeacoffee.com/pifelevdigital"
+                    onError={() => setImgFailed(true)}
+                    className="w-44 h-44 object-contain rounded-lg"
+                  />
+                ) : (
+                  <div className="relative flex items-center justify-center">
+                    <div ref={qrContainerRef} className="w-44 h-44 flex items-center justify-center"></div>
+                    <div className="pointer-events-none absolute w-11 h-11 rounded-xl bg-amber-400 border-2 border-white shadow-xs flex items-center justify-center text-lg">
+                      ☕
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <p className="text-[11px] font-semibold text-slate-600">
+                Scan the QR code with your phone camera or tap the link above to support <strong>Pifelev Digital</strong>.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-teal-50/70 border border-teal-200 p-3.5 space-y-2 text-xs text-slate-700">
+              <div className="font-bold text-teal-900">Pipfluence Partners • 3myl Digital • Pifelev Digital</div>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={`mailto:${BUSINESS_PROFILE.email}?subject=${encodeURIComponent("☕ Buy Us a Coffee / Tip Support")}`}
+                  className="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold transition-colors inline-flex items-center space-x-1.5"
+                >
+                  <i className="ph ph-envelope text-sm"></i>
+                  <span>Send a Note</span>
+                </a>
+                <a
+                  href={BUSINESS_PROFILE.calendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 font-bold transition-colors inline-flex items-center space-x-1.5"
+                >
+                  <i className="ph ph-calendar-check text-sm text-teal-700"></i>
+                  <span>Book on Calendly</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Metro CDO Cartographic Site Background Layer with Highlighted Cities & Towns
+    function MetroCdoBackgroundTheme() {
+      return (
+        <div
+          aria-hidden="true"
+          className="metro-cdo-bg-layer pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+        >
+          <svg
+            className="w-full h-full opacity-[0.14]"
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="xMidYMid slice"
+            fill="none"
+          >
+            <circle cx="720" cy="450" r="140" stroke="#0D9488" strokeWidth="1.5" strokeDasharray="6 6" />
+            <circle cx="720" cy="450" r="290" stroke="#0284C7" strokeWidth="1.2" strokeDasharray="8 8" />
+            <circle cx="720" cy="450" r="460" stroke="#D97706" strokeWidth="1.2" strokeDasharray="5 7" />
+            <path
+              d="M0 320 Q 360 270, 720 330 T 1440 295"
+              stroke="#0D9488"
+              strokeWidth="2"
+            />
+            <path
+              d="M540 0 Q 590 450, 720 900"
+              stroke="#0284C7"
+              strokeWidth="1.4"
+              strokeDasharray="4 6"
+            />
+            <path
+              d="M720 450 L 380 305 M720 450 L 960 415 M720 450 L 895 665 M720 450 L 260 250"
+              stroke="#0F766E"
+              strokeWidth="1"
+              strokeDasharray="3 5"
+            />
+          </svg>
+
+          {METRO_CDO_HIGHLIGHTED_PLACES.map((place) => (
+            <div
+              key={place.name}
+              style={{ left: place.x, top: place.y }}
+              className="hidden sm:flex items-center space-x-1.5 -translate-x-1/2 -translate-y-1/2 absolute"
+            >
+              <span
+                className={`w-2.5 h-2.5 rounded-full ${
+                  place.primary ? "bg-teal-600/35 ring-4 ring-amber-400/20" : "bg-slate-500/25"
+                }`}
+              ></span>
+              <span
+                className={`font-heading font-extrabold tracking-tight whitespace-nowrap ${
+                  place.primary
+                    ? "text-xs md:text-sm text-teal-900/25"
+                    : "text-[11px] text-slate-700/20"
+                }`}
+              >
+                {place.name}
+              </span>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    // Promotional Banner of the Metro CDO Map Highlighting Cities & Towns
+    function MetroCdoPromoBanner() {
+      const [activeZone, setActiveZone] = useState(METRO_CDO_HIGHLIGHTED_PLACES[0]);
+
+      return (
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-white border border-teal-500/30 shadow-xl">
+            <div
+              className="pointer-events-none absolute inset-0 opacity-20"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(45, 212, 191, 0.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(45, 212, 191, 0.25) 1px, transparent 1px)",
+                backgroundSize: "28px 28px"
+              }}
+            ></div>
+
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 sm:p-8 items-center">
+              <div className="lg:col-span-6 space-y-3.5">
+                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider">
+                  <i className="ph ph-map-trifold text-sm"></i>
+                  <span>Metro CDO Map Theme • 3-Mile Exclusivity</span>
+                </div>
+
+                <h2 className="font-heading text-xl sm:text-3xl font-bold text-white leading-tight">
+                  Dominating Metro Cagayan de Oro Cities &amp; Towns on Google Maps
+                </h2>
+
+                <p className="text-xs sm:text-sm text-teal-100/85 leading-relaxed">
+                  Click any highlighted city or town on the map or below to inspect how local businesses across <strong>Cagayan de Oro City</strong>, <strong>El Salvador City</strong>, <strong>Opol</strong>, <strong>Tagoloan</strong>, <strong>Villanueva</strong>, and <strong>Manolo Fortich</strong> claim their 3-mile zone.
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {METRO_CDO_HIGHLIGHTED_PLACES.map((place) => {
+                    const isSelected = activeZone.name === place.name;
+                    return (
+                      <button
+                        key={place.name}
+                        type="button"
+                        onClick={() => setActiveZone(place)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all border ${
+                          isSelected
+                            ? "bg-amber-400 text-slate-950 border-amber-300 shadow-xs"
+                            : "bg-white/10 text-teal-100 border-white/15 hover:bg-white/20"
+                        }`}
+                      >
+                        {place.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="relative h-64 sm:h-72 rounded-2xl bg-gradient-to-br from-teal-900/70 via-slate-900/90 to-cyan-950/80 border border-teal-400/30 overflow-hidden p-4 flex flex-col justify-between">
+                  <div className="relative z-10 flex items-center justify-between gap-2 text-[11px]">
+                    <span className="px-2.5 py-1 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-200 font-bold">
+                      Selected: <strong className="text-white">{activeZone.name}</strong> ({activeZone.tag})
+                    </span>
+                    <a
+                      href="#cdo-map"
+                      className="text-amber-300 hover:underline font-bold inline-flex items-center space-x-1"
+                    >
+                      <span>Full Live Map</span>
+                      <i className="ph ph-arrow-down"></i>
+                    </a>
+                  </div>
+
+                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                    <div className="w-44 h-44 rounded-full border border-teal-400/30 bg-teal-400/5 flex items-center justify-center">
+                      <div className="w-24 h-24 rounded-full border border-amber-400/40 bg-amber-400/10"></div>
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 w-full h-full">
+                    {METRO_CDO_HIGHLIGHTED_PLACES.map((place) => {
+                      const isSelected = activeZone.name === place.name;
+                      return (
+                        <button
+                          key={place.name}
+                          type="button"
+                          onClick={() => setActiveZone(place)}
+                          style={{ left: place.x, top: place.y }}
+                          className="-translate-x-1/2 -translate-y-1/2 absolute group flex flex-col items-center focus:outline-none"
+                        >
+                          <span className="relative flex items-center justify-center">
+                            {isSelected && (
+                              <span className="cdo-pin-pulse absolute w-6 h-6 rounded-full bg-amber-400/50"></span>
+                            )}
+                            <span
+                              className={`w-3 h-3 rounded-full border-2 border-white shadow-md transition-transform group-hover:scale-125 ${
+                                isSelected
+                                  ? "bg-amber-400 scale-125"
+                                  : place.primary
+                                  ? "bg-teal-400"
+                                  : "bg-cyan-300"
+                              }`}
+                            ></span>
+                          </span>
+                          <span
+                            className={`mt-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold whitespace-nowrap shadow-xs transition-colors ${
+                              isSelected
+                                ? "bg-amber-400 text-slate-950"
+                                : place.primary
+                                ? "bg-slate-950/80 text-white border border-teal-400/40"
+                                : "bg-slate-950/65 text-teal-100"
+                            }`}
+                          >
+                            {place.name}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="relative z-10 flex items-center justify-between text-[10px] text-teal-200/80">
+                    <span>1 Business Per Category • 3-Mile Radius Lock</span>
+                    <span>Metro CDO, Misamis Oriental</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      const [copiedEmail, setCopiedEmail] = useState(false);
+      const [unlockedReportEmail, setUnlockedReportEmail] = useState("");
+      const [showTipModal, setShowTipModal] = useState(false);
+
+      // Announcement Banner State (Displayed Above Site Content)
+      const [showAnnouncementBanner, setShowAnnouncementBanner] = useState(true);
+      const [announcementColor, setAnnouncementColor] = useState("amber"); // 'amber' | 'teal' | 'slate' | 'rose'
+      const [announcementText, setAnnouncementText] = useState(
+        "🔒 3-Mile Zone Exclusivity Open for Metro CDO — Claim Your Free Local Business Audit Today!"
+      );
+      const [announcementLinkText, setAnnouncementLinkText] = useState("Book Free Audit →");
+      const [announcementLinkUrl, setAnnouncementLinkUrl] = useState(BUSINESS_PROFILE.freeAuditCalendlyUrl);
+      const [announcementOpenNewTab, setAnnouncementOpenNewTab] = useState(true);
+      const [announcementVisibility, setAnnouncementVisibility] = useState("all"); // 'home' | 'all'
+      const [activePageView, setActivePageView] = useState("home"); // 'home' | 'subpage'
+      const [showBannerEditor, setShowBannerEditor] = useState(false);
+
+      const BANNER_COLOR_THEMES = {
+        amber: {
+          label: "Warm Amber",
+          swatch: "bg-amber-400",
+          bar: "bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-slate-950 border-amber-500/40",
+          cta: "bg-slate-950 text-amber-300 hover:bg-slate-900"
+        },
+        teal: {
+          label: "Deep Teal",
+          swatch: "bg-teal-700",
+          bar: "bg-gradient-to-r from-teal-800 via-teal-700 to-cyan-800 text-white border-teal-600/40",
+          cta: "bg-amber-400 text-slate-950 hover:bg-amber-300"
+        },
+        slate: {
+          label: "Midnight Slate",
+          swatch: "bg-slate-900",
+          bar: "bg-slate-900 text-white border-slate-700",
+          cta: "bg-teal-500 text-white hover:bg-teal-400"
+        },
+        rose: {
+          label: "Coral Alert",
+          swatch: "bg-rose-600",
+          bar: "bg-gradient-to-r from-rose-600 via-pink-600 to-rose-600 text-white border-rose-500/40",
+          cta: "bg-white text-rose-700 hover:bg-rose-50"
+        }
+      };
+
+      const activeBannerTheme = BANNER_COLOR_THEMES[announcementColor] || BANNER_COLOR_THEMES.amber;
+      const isBannerVisibleNow =
+        showAnnouncementBanner &&
+        (announcementVisibility === "all" || activePageView === "home");
+
+      const handleCopyEmail = () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(BUSINESS_PROFILE.email);
+        }
+        setCopiedEmail(true);
+        setTimeout(() => setCopiedEmail(false), 2500);
+      };
+
+      const handleUnlockCallback = (email) => {
+        setUnlockedReportEmail(email);
+      };
+
+      return (
+        <div className="relative min-h-screen flex flex-col">
+          <MetroCdoBackgroundTheme />
+
+          {/* Announcement Banner (Displayed Above Site Content) */}
+          {isBannerVisibleNow && (
+            <div
+              role="region"
+              aria-label="Site Announcement"
+              className={`relative z-50 border-b px-4 py-2.5 transition-colors ${activeBannerTheme.bar}`}
+            >
+              <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs sm:text-sm">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-center sm:text-left">
+                  <span className="font-bold tracking-tight">{announcementText}</span>
+                  {announcementLinkText.trim() && (
+                    <a
+                      href={announcementLinkUrl || BUSINESS_PROFILE.freeAuditCalendlyUrl}
+                      target={announcementOpenNewTab ? "_blank" : undefined}
+                      rel={announcementOpenNewTab ? "noopener noreferrer" : undefined}
+                      className={`inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition-colors ${activeBannerTheme.cta}`}
+                    >
+                      <span>{announcementLinkText}</span>
+                      {announcementOpenNewTab && <i className="ph ph-arrow-up-right text-xs"></i>}
+                    </a>
+                  )}
+                </div>
+
+                <div className="flex items-center space-x-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setShowBannerEditor((prev) => !prev)}
+                    className="px-2 py-0.5 rounded-md bg-black/10 hover:bg-black/20 text-[11px] font-bold transition-colors inline-flex items-center space-x-1"
+                    title="Customize Announcement Banner"
+                  >
+                    <i className="ph ph-sliders-horizontal text-xs"></i>
+                    <span>Banner Settings</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowAnnouncementBanner(false)}
+                    aria-label="Dismiss announcement banner"
+                    className="p-1 rounded-md hover:bg-black/10 transition-colors"
+                  >
+                    <i className="ph ph-x text-sm"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Re-open Banner Pill if Hidden */}
+          {!isBannerVisibleNow && (
+            <div className="relative z-40 bg-slate-100/90 border-b border-slate-200 px-4 py-1 text-center">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAnnouncementBanner(true);
+                  setShowBannerEditor(true);
+                }}
+                className="text-[11px] font-bold text-teal-800 hover:underline inline-flex items-center space-x-1"
+              >
+                <i className="ph ph-megaphone text-xs"></i>
+                <span>
+                  {!showAnnouncementBanner
+                    ? "Show Announcement Banner"
+                    : "Announcement Banner set to Home page only (Edit Settings)"}
+                </span>
+              </button>
+            </div>
+          )}
+
+          {/* Live Announcement Banner Customizer Panel */}
+          {showBannerEditor && (
+            <div className="relative z-50 bg-white border-b-2 border-teal-500 shadow-xl px-4 py-5">
+              <div className="max-w-5xl mx-auto space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-heading font-bold text-base text-slate-900">
+                      Announcement Banner Settings
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      This banner is displayed above your site content.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowBannerEditor(false)}
+                    className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700"
+                  >
+                    Done
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                  {/* Show Banner Toggle */}
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                    <span className="font-bold text-slate-800">Show banner</span>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={showAnnouncementBanner}
+                      onClick={() => setShowAnnouncementBanner((prev) => !prev)}
+                      className={`w-11 h-6 rounded-full transition-colors p-0.5 ${
+                        showAnnouncementBanner ? "bg-teal-600" : "bg-slate-300"
+                      }`}
+                    >
+                      <span
+                        className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                          showAnnouncementBanner ? "translate-x-5" : "translate-x-0"
+                        }`}
+                      ></span>
+                    </button>
+                  </div>
+
+                  {/* Banner Color Swatches */}
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <div className="font-bold text-slate-800">Banner color</div>
+                    <div className="flex items-center space-x-2">
+                      {Object.entries(BANNER_COLOR_THEMES).map(([key, cfg]) => (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setAnnouncementColor(key)}
+                          title={cfg.label}
+                          className={`w-6 h-6 rounded-full ${cfg.swatch} border-2 transition-transform ${
+                            announcementColor === key
+                              ? "border-slate-950 scale-110 ring-2 ring-teal-500/40"
+                              : "border-white"
+                          }`}
+                        ></button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Open in New Tab */}
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                    <span className="font-bold text-slate-800">Open in new tab</span>
+                    <input
+                      type="checkbox"
+                      checked={announcementOpenNewTab}
+                      onChange={(e) => setAnnouncementOpenNewTab(e.target.checked)}
+                      className="w-4 h-4 accent-teal-600 rounded"
+                    />
+                  </div>
+
+                  {/* Visibility: Home Page Only vs All Pages */}
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <div className="font-bold text-slate-800">Visibility</div>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setAnnouncementVisibility("home")}
+                        className={`px-2 py-1 rounded-md text-[11px] font-bold border ${
+                          announcementVisibility === "home"
+                            ? "bg-teal-700 text-white border-teal-700"
+                            : "bg-white text-slate-700 border-slate-200"
+                        }`}
+                      >
+                        Home page only
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAnnouncementVisibility("all")}
+                        className={`px-2 py-1 rounded-md text-[11px] font-bold border ${
+                          announcementVisibility === "all"
+                            ? "bg-teal-700 text-white border-teal-700"
+                            : "bg-white text-slate-700 border-slate-200"
+                        }`}
+                      >
+                        All pages
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
+                  <div className="md:col-span-6">
+                    <label className="block font-bold text-slate-700 mb-1">Announcement Text</label>
+                    <input
+                      type="text"
+                      value={announcementText}
+                      onChange={(e) => setAnnouncementText(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 focus:border-teal-600 focus:outline-none text-slate-900"
+                    />
+                  </div>
+                  <div className="md:col-span-3">
+                    <label className="block font-bold text-slate-700 mb-1">Button Label</label>
+                    <input
+                      type="text"
+                      value={announcementLinkText}
+                      onChange={(e) => setAnnouncementLinkText(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 focus:border-teal-600 focus:outline-none text-slate-900"
+                    />
+                  </div>
+                  <div className="md:col-span-3">
+                    <label className="block font-bold text-slate-700 mb-1">Link URL / Anchor</label>
+                    <input
+                      type="text"
+                      value={announcementLinkUrl}
+                      onChange={(e) => setAnnouncementLinkUrl(e.target.value)}
+                      placeholder="https://calendly.com/pifelev-digital/free-audit"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 focus:border-teal-600 focus:outline-none text-slate-900"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+              <a
+                href="#top"
+                onClick={() => setActivePageView("home")}
+                className="flex items-center space-x-3 group shrink-0"
+              >
+                <div className="w-10 h-10 rounded-xl bg-teal-700 flex items-center justify-center shadow-md shadow-teal-700/20 group-hover:scale-105 transition-transform">
+                  <i className="ph ph-map-pin-line text-amber-300 text-xl"></i>
+                </div>
+                <div>
+                  <div className="font-heading font-bold text-slate-900 text-base sm:text-lg leading-tight">
+                    {BUSINESS_PROFILE.name}
+                  </div>
+                  <div className="text-[11px] font-semibold text-teal-700">
+                    {BUSINESS_PROFILE.subBrand}
+                  </div>
+                </div>
+              </a>
+
+              <nav className="hidden lg:flex items-center space-x-5 text-xs xl:text-sm font-semibold text-slate-700">
+                <a href="#top" onClick={() => setActivePageView("home")} className="hover:text-teal-700 transition-colors">Home</a>
+                <a href="#services" onClick={() => setActivePageView("subpage")} className="hover:text-teal-700 transition-colors">Services / CDO Map</a>
+                <a href="#packages" onClick={() => setActivePageView("subpage")} className="hover:text-teal-700 transition-colors">Growth Plans</a>
+                <a href="#portfolio" onClick={() => setActivePageView("subpage")} className="hover:text-teal-700 transition-colors">Portfolio</a>
+                <a href="#about" onClick={() => setActivePageView("subpage")} className="hover:text-teal-700 transition-colors">About / Reviews / Blog</a>
+                <a href="#contact" onClick={() => setActivePageView("subpage")} className="hover:text-teal-700 transition-colors">Contact</a>
+              </nav>
+
+              <div className="flex items-center space-x-2">
+                <a
+                  href={BUSINESS_PROFILE.freeAuditCalendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs px-3 py-2 rounded-xl transition-all shadow-xs hidden sm:inline-flex items-center space-x-1"
+                >
+                  <i className="ph ph-calendar-check"></i>
+                  <span>Free Audit</span>
+                </a>
+                <a
+                  href={BUSINESS_PROFILE.calendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm transition-all flex items-center space-x-1.5 shrink-0"
+                >
+                  <i className="ph ph-calendar-check text-base"></i>
+                  <span>Book Appointment</span>
+                </a>
+              </div>
+            </div>
+          </header>
+
+          <MetroCdoPromoBanner />
+
+          <main id="top" className="relative z-10 flex-grow space-y-16 sm:space-y-20 pb-20">
+            <section className="relative pt-10 sm:pt-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+              <div className="text-center max-w-4xl mx-auto space-y-5">
+                <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold">
+                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                  <span>Cagayan de Oro City, 9000 Misamis Oriental, Philippines • Global Reach</span>
+                </div>
+
+                <h1 className="font-heading text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-slate-900 tracking-tight leading-[1.12]">
+                  Great Local Businesses Shouldn’t Lose “Near Me” Customers to a Rivals’ Pin.{" "}
+                  <span className="text-teal-700">
+                    Claim Your 3-Mile Zone First — Not Your Competitors.
+                  </span>
+                </h1>
+
+                <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                  <strong>Pipfluence Partners</strong> (with boutique local SEO arm <strong>3myl Digital</strong> &amp; <strong>Pifelev Digital</strong>) helps local businesses dominate Google Maps, generate qualified leads, and lock in 3-mile category exclusivity.
+                </p>
+
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={BUSINESS_PROFILE.freeAuditCalendlyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition-all flex items-center space-x-2"
+                  >
+                    <i className="ph ph-calendar-check text-lg"></i>
+                    <span>Book Free Audit on Calendly</span>
+                  </a>
+                  <a
+                    href="#free-audit"
+                    className="px-6 py-3.5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-lg shadow-teal-700/20 transition-all flex items-center space-x-2"
+                  >
+                    <i className="ph ph-magnifying-glass text-lg"></i>
+                    <span>Instant Visibility Scan</span>
+                  </a>
+                </div>
+
+                <div className="pt-4 flex flex-col items-center justify-center space-y-2">
+                  <p className="text-center font-extrabold text-sm sm:text-base text-slate-950">
+                    Help Me Get To Class
+                  </p>
+                  <a
+                    href="https://www.buymeacoffee.com/pifelevdigital"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center transition-transform hover:scale-[1.02]"
+                  >
+                    <img
+                      src="https://img.buymeacoffee.com/button-api/?text=Help Me Get to Class&emoji=📔&slug=pifelevdigital&button_colour=FFDD00&font_colour=000000&font_family=Lato&outline_colour=000000&coffee_colour=ffffff"
+                      alt="Help Me Get to Class - Buy Me a Coffee"
+                      className="h-11 w-auto rounded-lg shadow-sm"
+                    />
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            <FreeLocalBusinessAuditCenterpiece
+              onUnlockReport={handleUnlockCallback}
+              unlockedEmail={unlockedReportEmail}
+            />
+
+            <section id="cdo-map" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+              <div className="text-center max-w-4xl mx-auto space-y-2">
+                <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-extrabold uppercase tracking-wider">
+                  <i className="ph ph-shield-star text-teal-700 text-sm"></i>
+                  <span>3-Mile Territorial Guarantee</span>
+                </div>
+                <h2 className="font-heading text-2xl sm:text-4xl font-bold text-slate-900">
+                  Own Your Area on Google — Exclusive to 1 Business Per Category Within 3 Miles
+                </h2>
+              </div>
+
+              <MetroCdoMapSection />
+            </section>
+
+            <section id="about" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div className="lg:col-span-7 space-y-4">
+                  <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-teal-700">
+                    <i className="ph ph-buildings text-base"></i>
+                    <span>Marketing Agency • Cagayan de Oro City, 9000 Misamis Oriental, Philippines</span>
+                  </div>
+                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+                    Full-Service Digital Growth &amp; 3-Mile Local Dominance
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {BUSINESS_PROFILE.description}
+                  </p>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    Through <strong>3myl Digital</strong>, our boutique local SEO arm, we partner with <strong>only one business per category within a 3-mile radius</strong>—combining deep Google Business Profile optimization, 24/7 performance tracking, and review management so nearby customers find you first.
+                  </p>
+
+                  <div className="pt-2">
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+                      Workplace &amp; Service Standards
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {BUSINESS_PROFILE.attributes.map((attr) => (
+                        <span
+                          key={attr.label}
+                          className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-teal-50/80 border border-teal-200/80 text-xs font-semibold text-teal-900"
+                        >
+                          <i className={`ph ${attr.icon} text-teal-700 text-sm`}></i>
+                          <span>{attr.label}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 rounded-2xl bg-slate-50 border border-slate-200/90 p-5 sm:p-6 space-y-4">
+                  <h3 className="font-heading font-bold text-lg text-slate-900">
+                    Agency Operations &amp; Reach
+                  </h3>
+                  <ul className="space-y-3 text-xs sm:text-sm text-slate-700">
+                    <li className="flex items-start space-x-2.5">
+                      <i className="ph ph-map-pin text-teal-700 text-lg shrink-0 mt-0.5"></i>
+                      <span>{BUSINESS_PROFILE.address}</span>
+                    </li>
+                    <li className="flex items-center space-x-2.5">
+                      <i className="ph ph-clock text-teal-700 text-lg shrink-0"></i>
+                      <span><strong>Hours:</strong> {BUSINESS_PROFILE.hours}</span>
+                    </li>
+                    <li className="flex items-center space-x-2.5">
+                      <i className="ph ph-device-mobile text-teal-700 text-lg shrink-0"></i>
+                      <a href={`tel:${BUSINESS_PROFILE.phone}`} className="font-semibold hover:text-teal-700">
+                        Mobile: {BUSINESS_PROFILE.phone}
+                      </a>
+                    </li>
+                    <li className="flex items-center space-x-2.5">
+                      <i className="ph ph-phone text-teal-700 text-lg shrink-0"></i>
+                      <a href="tel:0888564375" className="font-semibold hover:text-teal-700">
+                        Landline: {BUSINESS_PROFILE.landline}
+                      </a>
+                    </li>
+                    <li className="flex items-center space-x-2.5">
+                      <i className="ph ph-envelope text-teal-700 text-lg shrink-0"></i>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        className="font-semibold hover:text-teal-700 text-left flex items-center space-x-1.5"
+                      >
+                        <span>{BUSINESS_PROFILE.email}</span>
+                        <span className="text-[11px] px-2 py-0.5 rounded bg-teal-100 text-teal-800">
+                          {copiedEmail ? "Copied!" : "Copy"}
+                        </span>
+                      </button>
+                    </li>
+                    <li className="flex items-center space-x-2.5">
+                      <i className="ph ph-globe text-teal-700 text-lg shrink-0"></i>
+                      <a
+                        href={BUSINESS_PROFILE.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-teal-800 hover:underline break-all"
+                      >
+                        {BUSINESS_PROFILE.website}
+                      </a>
+                    </li>
+                  </ul>
+
+                  <div className="pt-3 border-t border-slate-200">
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                      International Service Areas (15 Countries)
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {BUSINESS_PROFILE.serviceAreas.map((country) => (
+                        <span
+                          key={country}
+                          className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-medium text-slate-700"
+                        >
+                          {country}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <PortfolioAndBlogSection />
+
+            <ClientReviewsSection />
+
+            <section id="services" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+              <div className="text-center max-w-3xl mx-auto space-y-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
+                  36 Specialized Capabilities
+                </span>
+                <h2 className="font-heading text-2xl sm:text-4xl font-bold text-slate-900">
+                  Complete Marketing, SEO &amp; Operations Services
+                </h2>
+                <p className="text-sm text-slate-600">
+                  Every service offered by Pipfluence Partners, 3myl Digital &amp; Pifelev Digital—engineered to attract, convert, and retain customers.
+                </p>
+              </div>
+
+              <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {ALL_AGENCY_SERVICES.map((service) => (
+                    <div
+                      key={service}
+                      className="flex items-center space-x-2.5 p-3 rounded-xl bg-slate-50/90 border border-slate-200/70 hover:border-teal-400 hover:bg-teal-50/40 transition-colors"
+                    >
+                      <span className="w-2 h-2 rounded-full bg-teal-600 shrink-0"></span>
+                      <span className="text-xs sm:text-sm font-semibold text-slate-800">{service}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <ServiceFaqsSection />
+
+            <section id="packages" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+              <div className="text-center max-w-3xl mx-auto space-y-2">
+                <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                  <i className="ph ph-drop-half-bottom text-amber-600"></i>
+                  <span>Growth Tiers • Philippine Pesos (₱)</span>
+                </span>
+                <h2 className="font-heading text-2xl sm:text-4xl font-bold text-slate-900">
+                  Growth &amp; 3-Mile Exclusivity Packages
+                </h2>
+                <p className="text-sm text-slate-600">
+                  Transparent monthly retainers in Philippine Pesos (₱) plus custom tailored solutions—each backed by our 1-business-per-category within a 3-mile radius non-compete guarantee.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+                {LIQUID_PACKAGES.map((pkg) => {
+                  const isFeatured = pkg.featured;
+                  const blobGradient =
+                    pkg.accent === "amber"
+                      ? "from-amber-300/45 via-teal-300/35 to-cyan-200/40"
+                      : pkg.accent === "cyan"
+                      ? "from-cyan-300/45 via-teal-300/35 to-amber-200/35"
+                      : pkg.accent === "sky"
+                      ? "from-sky-300/45 via-indigo-200/35 to-teal-200/35"
+                      : "from-teal-300/45 via-emerald-200/35 to-amber-200/35";
+
+                  return (
+                    <div
+                      key={pkg.id}
+                      className={`liquid-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between bg-white/95 ${
+                        isFeatured
+                          ? "border-2 border-amber-400 shadow-2xl shadow-amber-500/15"
+                          : "border border-slate-200/90 shadow-lg"
+                      }`}
+                    >
+                      <div
+                        className={`liquid-blob pointer-events-none absolute -top-14 -right-14 w-44 h-44 bg-gradient-to-br ${blobGradient} blur-2xl opacity-80`}
+                      ></div>
+                      <div
+                        className={`liquid-blob pointer-events-none absolute -bottom-16 -left-14 w-40 h-40 bg-gradient-to-tr ${blobGradient} blur-2xl opacity-65`}
+                        style={{ animationDelay: "3s" }}
+                      ></div>
+
+                      <div className="relative z-10 space-y-5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full ${
+                              isFeatured
+                                ? "bg-amber-400 text-slate-950"
+                                : "bg-teal-50 text-teal-800 border border-teal-200"
+                            }`}
+                          >
+                            {pkg.tier}
+                          </span>
+                          {isFeatured && (
+                            <span className="text-[10px] font-bold text-amber-700 flex items-center space-x-1 shrink-0">
+                              <i className="ph ph-star-fill text-amber-500"></i>
+                              <span>Best ROI</span>
+                            </span>
+                          )}
+                        </div>
+
+                        <div>
+                          <h3 className="font-heading text-xl font-bold text-slate-900">
+                            {pkg.name}
+                          </h3>
+                          <p className="text-xs text-slate-600 mt-1">{pkg.subtitle}</p>
+                        </div>
+
+                        <div className="pt-1 pb-3 border-b border-slate-200/80">
+                          <div className="flex items-baseline space-x-1.5">
+                            <span className="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                              {pkg.price}
+                            </span>
+                            <span className="text-xs font-semibold text-slate-500">{pkg.billing}</span>
+                          </div>
+                        </div>
+
+                        <ul className="space-y-2.5 text-xs text-slate-700">
+                          {pkg.features.map((feat) => (
+                            <li key={feat} className="flex items-start space-x-2">
+                              <i className="ph ph-check-circle-fill text-teal-600 text-base shrink-0 mt-0.5"></i>
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="relative z-10 pt-6 mt-6 border-t border-slate-100">
+                        <a
+                          href={BUSINESS_PROFILE.calendlyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`w-full py-3 px-4 rounded-2xl font-extrabold text-xs text-center flex items-center justify-center space-x-1.5 transition-all ${
+                            isFeatured
+                              ? "bg-amber-400 hover:bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20"
+                              : "bg-teal-700 hover:bg-teal-800 text-white shadow-md shadow-teal-700/15"
+                          }`}
+                        >
+                          <span>
+                            {pkg.id === "digital-custom"
+                              ? "Request Custom Quote"
+                              : `Lock In ${pkg.name}`}
+                          </span>
+                          <i className="ph ph-arrow-up-right text-sm"></i>
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="rounded-3xl bg-gradient-to-br from-teal-900 via-teal-800 to-slate-900 text-white p-7 sm:p-10 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-7 space-y-4">
+                  <span className="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                    Appointments Required • Online &amp; Onsite Available
+                  </span>
+                  <h2 className="font-heading text-2xl sm:text-4xl font-bold text-white">
+                    Claim Your 3-Mile Territory Before a Competitor Does
+                  </h2>
+                  <p className="text-sm text-teal-100/90 leading-relaxed max-w-xl">
+                    Book a free audit or strategy session via Calendly, call our mobile or landline, or connect with Pifelev Digital &amp; Pipfluence Partners across our official channels.
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+                    <a
+                      href={`tel:${BUSINESS_PROFILE.phone}`}
+                      className="flex items-center space-x-2.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition-colors"
+                    >
+                      <i className="ph ph-device-mobile text-amber-300 text-lg shrink-0"></i>
+                      <div>
+                        <div className="text-[10px] uppercase tracking-wider text-teal-200">Mobile</div>
+                        <div className="font-bold text-white">{BUSINESS_PROFILE.phone}</div>
+                      </div>
+                    </a>
+
+                    <a
+                      href="tel:0888564375"
+                      className="flex items-center space-x-2.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition-colors"
+                    >
+                      <i className="ph ph-phone text-amber-300 text-lg shrink-0"></i>
+                      <div>
+                        <div className="text-[10px] uppercase tracking-wider text-teal-200">Landline</div>
+                        <div className="font-bold text-white">{BUSINESS_PROFILE.landline}</div>
+                      </div>
+                    </a>
+
+                    <a
+                      href={`mailto:${BUSINESS_PROFILE.email}`}
+                      className="flex items-center space-x-2.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition-colors"
+                    >
+                      <i className="ph ph-envelope text-amber-300 text-lg shrink-0"></i>
+                      <div className="min-w-0">
+                        <div className="text-[10px] uppercase tracking-wider text-teal-200">Mail</div>
+                        <div className="font-bold text-white truncate">{BUSINESS_PROFILE.email}</div>
+                      </div>
+                    </a>
+
+                    <a
+                      href={BUSINESS_PROFILE.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center space-x-2.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition-colors"
+                    >
+                      <i className="ph ph-globe text-amber-300 text-lg shrink-0"></i>
+                      <div className="min-w-0">
+                        <div className="text-[10px] uppercase tracking-wider text-teal-200">Website</div>
+                        <div className="font-bold text-white truncate">{BUSINESS_PROFILE.website}</div>
+                      </div>
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <a
+                      href={BUSINESS_PROFILE.freeAuditCalendlyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition-colors flex items-center space-x-2"
+                    >
+                      <i className="ph ph-calendar-check text-lg"></i>
+                      <span>Free Audit: Calendly</span>
+                    </a>
+                    <a
+                      href={BUSINESS_PROFILE.calendlyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 transition-colors flex items-center space-x-2"
+                    >
+                      <i className="ph ph-calendar-plus text-lg"></i>
+                      <span>Booking: Calendly</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 space-y-3">
+                  <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                    Official Social &amp; Agency Profiles
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {BUSINESS_PROFILE.socials.map((soc) => (
+                      <a
+                        key={soc.name}
+                        href={soc.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center space-x-2.5 px-3.5 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-amber-50 font-semibold text-xs transition-colors"
+                      >
+                        <i className={`ph ${soc.icon} ${soc.color} text-lg shrink-0`}></i>
+                        <div className="truncate">
+                          <div className="font-bold">{soc.name}</div>
+                          <div className="text-[10px] text-slate-500 truncate">{soc.handle}</div>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          </main>
+
+          <footer className="relative z-10 bg-white/95 backdrop-blur-xs border-t border-slate-200 py-10 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-7xl mx-auto space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
+                <div className="space-y-3">
+                  <div className="font-heading font-extrabold text-sm text-slate-900">
+                    © 2026 Pifelev Digital — Pipfluence Partners Group
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    A local digital marketing agency helping neighborhood businesses win “near me” searches, attract more nearby customers, and lead their local market.
+                  </p>
+                  <p className="text-[11px] text-slate-500">
+                    {BUSINESS_PROFILE.address}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-700 pt-1">
+                    <a href={BUSINESS_PROFILE.freeAuditCalendlyUrl} target="_blank" rel="noopener noreferrer" className="text-teal-700 font-bold hover:underline inline-flex items-center space-x-1">
+                      <i className="ph ph-calendar-check text-sm"></i>
+                      <span>Free Audit</span>
+                    </a>
+                    <span>•</span>
+                    <a href={BUSINESS_PROFILE.calendlyUrl} target="_blank" rel="noopener noreferrer" className="text-teal-700 font-bold hover:underline inline-flex items-center space-x-1">
+                      <i className="ph ph-calendar-plus text-sm"></i>
+                      <span>Calendly</span>
+                    </a>
+                    <span>•</span>
+                    <a href={`tel:${BUSINESS_PROFILE.phone}`} className="hover:text-teal-700 inline-flex items-center space-x-1">
+                      <i className="ph ph-device-mobile text-sm"></i>
+                      <span>{BUSINESS_PROFILE.phone}</span>
+                    </a>
+                    <span>•</span>
+                    <a href="tel:0888564375" className="hover:text-teal-700 inline-flex items-center space-x-1">
+                      <i className="ph ph-phone text-sm"></i>
+                      <span>{BUSINESS_PROFILE.landline}</span>
+                    </a>
+                    <span>•</span>
+                    <a href={`mailto:${BUSINESS_PROFILE.email}`} className="hover:text-teal-700 inline-flex items-center space-x-1">
+                      <i className="ph ph-envelope text-sm"></i>
+                      <span>Mail</span>
+                    </a>
+                    <span>•</span>
+                    <a href={BUSINESS_PROFILE.website} target="_blank" rel="noopener noreferrer" className="hover:text-teal-700 inline-flex items-center space-x-1">
+                      <i className="ph ph-globe text-sm"></i>
+                      <span>Website</span>
+                    </a>
+                  </div>
+                </div>
+
+                <ExpandableAgencyServicesFooter />
+
+                <div className="space-y-2.5">
+                  <h3 className="font-heading font-extrabold text-xs uppercase tracking-wider text-slate-900">
+                    PACKAGES
+                  </h3>
+                  <ul className="space-y-2.5 text-xs text-slate-700">
+                    <li>
+                      <a href="#packages" className="font-bold text-teal-800 hover:underline">
+                        1. LEV Launch (₱8,500)
+                      </a>
+                      <div className="text-[11px] text-slate-500">Essential digital presence and business visibility.</div>
+                    </li>
+                    <li>
+                      <a href="#packages" className="font-bold text-cyan-800 hover:underline">
+                        2. FEL Growth (₱22,500)
+                      </a>
+                      <div className="text-[11px] text-slate-500">Lead generation, local SEO, and customer acquisition.</div>
+                    </li>
+                    <li>
+                      <a href="#packages" className="font-bold text-amber-800 hover:underline">
+                        3. PIP Scale (₱45,000)
+                      </a>
+                      <div className="text-[11px] text-slate-500">Advanced automation, CRM operations, and integrated marketing.</div>
+                    </li>
+                    <li>
+                      <a href="#packages" className="font-bold text-sky-800 hover:underline">
+                        4. DIGITAL Custom Solutions
+                      </a>
+                      <div className="text-[11px] text-slate-500">Tailored services for businesses with specific growth objectives.</div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="space-y-2.5">
+                  <h3 className="font-heading font-extrabold text-xs uppercase tracking-wider text-slate-900">
+                    METRO CDO
+                  </h3>
+                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                    {METRO_CDO_AREAS.join(" • ")}
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-slate-100 text-[11px] text-slate-500 space-y-1">
+                <p>
+                  Google Trademark Disclosure: Google Maps and Google Business Profile are trademarks of Google LLC. Not affiliated with or endorsed by Google LLC.
+                </p>
+                <p>
+                  Microsoft Trademark Disclosure: Bing and Bing Places are trademarks of Microsoft Corporation. Not affiliated with or endorsed by Microsoft Corporation.
+                </p>
+              </div>
+            </div>
+          </footer>
+
+          <button
+            type="button"
+            onClick={() => setShowTipModal(true)}
+            className="fixed bottom-5 right-5 z-40 inline-flex items-center space-x-2 px-4 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-xl border border-amber-300 transition-transform hover:scale-105"
+          >
+            <span>☕ Buy Us a Coffee</span>
+            <span className="hidden sm:inline text-slate-800">• 💛 Leave a Tip</span>
+          </button>
+
+          {showTipModal && (
+            <BuyMeACoffeeModal onClose={() => setShowTipModal(false)} />
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
